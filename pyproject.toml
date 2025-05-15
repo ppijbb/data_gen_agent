@@ -36,6 +36,15 @@ dependencies = [
     "google>=3.0.0",
 ]
 
+
+[tool.poetry.dependencies]
+torch = { version = "*", source = "torch" }
+torchvision = { version = "*", source = "torch" }
+torchaudio = { version = "*", source = "torch" }
+flashinfer = { version = "*", source = "flashinfer" }
+transformers = { git = "https://github.com/huggingface/transformers.git" }
+
+
 [project.scripts]
 doc_gen = "src.doc_gen.main:run"
 run_crew = "src.doc_gen.main:run"
