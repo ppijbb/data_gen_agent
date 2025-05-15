@@ -24,9 +24,9 @@ dependencies = [
     "langgraph[]>=0.2.34",
     "langsmith[]>=0.1.131",
     "vllm[]>=0.6.2",
-    "torch[]>=2.4.0+cu121",
-    "torchvision[]>=0.19.0+cu121",
-    "torchaudio[]>=2.4.0+cu121",
+    "torch[]>=2.4.0",
+    "torchvision[]>=0.19.0",
+    "torchaudio[]>=2.4.0",
     "ray[serve]>=2.37.0",
     "intake>=2.0.7",
     "msgpack>=1.0.7",
@@ -48,3 +48,18 @@ requires = [
     "hatchling",
 ]
 build-backend = "hatchling.build"
+
+[[tool.poetry.source]]
+name = "foo"
+url = "https://pypi.example.org/simple/"
+priority = "supplemental"
+
+[[tool.poetry.source]]
+name = "torch"
+url = "https://download.pytorch.org/whl/cu121"
+priority = "explicit"
+
+[[tool.poetry.source]]
+name = "flashinfer"
+url = "https://flashinfer.ai/whl/cu121/torch2.4/"
+priority = "explicit"
