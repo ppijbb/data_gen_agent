@@ -58,11 +58,6 @@ requires = [
 ]
 build-backend = "hatchling.build"
 
-[[tool.poetry.source]]
-name = "foo"
-url = "https://pypi.example.org/simple/"
-priority = "supplemental"
-
 
 [[tool.poetry.source]]
 name = "torch"
