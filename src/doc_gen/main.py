@@ -6,7 +6,7 @@ import datetime
 import time
 import random
 
-from crewagent.crew import Crewagent  
+from src.doc_gen.crew import Crewagent  
 
 #warnings.filterwarnings("ignore", category=SyntaxWarning, module="pysbd")
 

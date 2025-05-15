@@ -26,7 +26,7 @@ import google.generativeai as genai
 
 #from langchain_community.tools import PubmedQueryRun
 from langchain.agents import Tool
-from crewagent.tools.custom_tool import (
+from src.doc_gen.tools.custom_tool import (
     MedicalDocumentTemplateTool, MedicalDialogueSampleTool,
     final_parser, DuckDuckGoSearchRun,ArxivTool, CrewQuery) #PubmedTool
 

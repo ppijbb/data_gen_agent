@@ -1,51 +1,42 @@
-[tool.poetry]
+[project]
 name = "doc_gen"
 version = "0.1.0"
 description = "doc_gen using crewAI"
-authors = ["Your Name <you@example.com>"]
+authors = [
+    { name = "", email = "ppijbb@naver.com" },
+]
+requires-python = ">=3.10, <=3.13"
+dependencies = [
+    "crewai[tools]>=0.67.1",
+    "annotated-types[]>=0.7.0",
+    "transformers[]",
+    "arxiv[]>=2.1.3",
+    "duckduckgo-search[]>=6.2.13",
+    "PyMuPDF[]>=1.24.11",
+    "xmltodict[]>=0.13.0",
+    "langchain[]<0.3.0",
+    "langchain-community[]<0.3.0",
+    "langchain-core[]<0.3.0",
+    "langchain-openai[]<0.3.0",
+    "langchain-experimental[]<0.3.0",
+    "langchain-cli[]>=0.0.31",
+    "langserve[all]<0.3.0",
+    "langgraph[]>=0.2.34",
+    "langsmith[]>=0.1.131",
+    "vllm[]>=0.6.2",
+    "torch[]>=2.4.0+cu121",
+    "torchvision[]>=0.19.0+cu121",
+    "torchaudio[]>=2.4.0+cu121",
+    "ray[serve]>=2.37.0",
+    "intake>=2.0.7",
+    "msgpack>=1.0.7",
+    "asgi-lifespan>=2.1.0",
+    "flashinfer[]>=0.1.6",
+    "modelscope>=1.19.2",
+    "google>=3.0.0",
+]
 
-[tool.poetry.dependencies]
-python = ">=3.10, <=3.13"
-crewai = { version = ">=0.67.1", extras = ["tools"] }
-annotated-types = { version = ">=0.7.0" }
-# unsloth = { extras = ["cu121-torch240"], git = "https://github.com/unslothai/unsloth.git" }
-transformers = { git = "https://github.com/huggingface/transformers.git" }
-arxiv = { version = ">=2.1.3" }
-duckduckgo-search = { version = ">=6.2.13" }
-PyMuPDF = { version = ">=1.24.11" }
-xmltodict = { version = ">=0.13.0" }
-langchain = { version = "<0.3.0" }
-langchain-community = { version = "<0.3.0" }
-langchain-core = { version = "<0.3.0" }
-langchain-openai = { version = "<0.3.0" }
-langchain-experimental = { version = "<0.3.0" }
-langchain-cli = { version = ">=0.0.31" }
-langserve = { version = "<0.3.0", extras = ["all"] }
-langgraph = { version = ">=0.2.34" }
-langsmith = { version = ">=0.1.131" }
-vllm = { version = ">=0.6.2" }
-torch = { version = "^2.4.0+cu121", source = "torch" }
-torchvision = { version = "^0.19.0+cu121", source = "torch" }
-torchaudio = { version = "^2.4.0+cu121", source = "torch" }
-ray = { extras = ["serve"], version = "^2.37.0" }
-intake = "^2.0.7"
-msgpack = "^1.0.7"
-asgi-lifespan = "^2.1.0"
-# flash-attn = "^2.6.3"
-flashinfer = { version = "^0.1.6", source = "flashinfer" }
-modelscope = "^1.19.2"
-
-[[tool.poetry.source]]
-name = "torch"
-url = "https://download.pytorch.org/whl/cu121"
-priority = "explicit"
-
-[[tool.poetry.source]]
-name = "flashinfer"
-url = "https://flashinfer.ai/whl/cu121/torch2.4/"
-priority = "explicit"
-
-[tool.poetry.scripts]
+[project.scripts]
 doc_gen = "src.doc_gen.main:run"
 run_crew = "src.doc_gen.main:run"
 train = "src.doc_gen.main:train"
@@ -53,5 +44,7 @@ replay = "src.doc_gen.main:replay"
 test = "src.doc_gen.main:test"
 
 [build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+requires = [
+    "hatchling",
+]
+build-backend = "hatchling.build"
