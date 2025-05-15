@@ -1,15 +1,14 @@
 #!/usr/bin/env python
 import sys
-import time
-import asyncio
-import datetime
-import random
-from src.doc_gen.crew import DocGenCrew
+import warnings
 
-# This main file is intended to be a way for your to run your
-# crew locally, so refrain from adding necessary logic into this file.
-# Replace with inputs you want to test with, it will automatically
-# interpolate any tasks and agents information
+import datetime
+import time
+import random
+
+from crewagent.crew import Crewagent  
+
+#warnings.filterwarnings("ignore", category=SyntaxWarning, module="pysbd")
 
 departments = [
     "Orofacial Pain and Oral Medicine",
@@ -26,7 +25,11 @@ situations = [
     "a surgery", 
     "a medical consultation", 
     "discharge procedures", 
-    "inpatient status check"
+    "inpatient status check",
+    "a dental checkup",
+    "a regular dental checkup",
+    "a dental treatment",
+    "an esthetic dental procedure"
     ]
 
 def get_today(date=(datetime.datetime.now() + datetime.timedelta(hours=9)).strftime("%Y%m%d")):
@@ -44,10 +47,29 @@ def log_execution_time(func):
         return result
     return wrapper
 
+# @log_execution_time
+# def run():
+#     """
+#     Run the crew.
+#     """
+#     inputs = {
+#         "department": random.choice(departments),
+#         "situation": random.choice(situations),
+#         "date": get_today(),
+#         "patient_name": "사용자1"
+#     }
+#     # asyncio.run(
+#     #     DocGenCrew().crew().kickoff_async(
+#     #         inputs=inputs))
+#     while True:
+#         log_execution_time(
+#             Crewagent().crew().kickoff(inputs=inputs)
+#             )
+
 @log_execution_time
 def run():
     """
-    Run the crew.
+    Run the crew 50 times.
     """
     inputs = {
         "department": random.choice(departments),
@@ -55,13 +77,12 @@ def run():
         "date": get_today(),
         "patient_name": "사용자1"
     }
-    # asyncio.run(
-    #     DocGenCrew().crew().kickoff_async(
-    #         inputs=inputs))
-    while True:
+
+    for _ in range(30):  
         log_execution_time(
-            DocGenCrew().crew().kickoff(inputs=inputs)
-            )
+            Crewagent().crew().kickoff(inputs=inputs)
+        )
+
 
 @log_execution_time
 def train():
@@ -75,7 +96,7 @@ def train():
         "patient_name": "김덕배"
     }
     try:
-        DocGenCrew().crew().train(
+        Crewagent().crew().train(
             n_iterations=int(sys.argv[1]), 
             filename=sys.argv[2], 
             inputs=inputs)
@@ -89,7 +110,7 @@ def replay():
     Replay the crew execution from a specific task.
     """
     try:
-        DocGenCrew().crew().replay(
+        Crewagent().crew().replay(
             task_id=sys.argv[1])
 
     except Exception as e:
@@ -107,7 +128,7 @@ def test():
         "patient_name": "덴컴 테스트 유저"
     }
     try:
-        DocGenCrew().crew().test(
+        Crewagent().crew().test(
             n_iterations=int(sys.argv[1]), 
             openai_model_name=sys.argv[2], 
             inputs=inputs)

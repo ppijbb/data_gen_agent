@@ -1,25 +1,38 @@
 import random
-from typing import Any, Callable, Optional, Type
-from crewai_tools import BaseTool as CrewBaseTool
-from crewai_tools import (SerperDevTool, ScrapeWebsiteTool, DallETool,
-                          WebsiteSearchTool, SeleniumScrapingTool, tool)
-from crewai.tasks.task_output import TaskOutput
-from crewai.agents.parser import AgentAction
-from crewai.tasks.conditional_task import ConditionalTask
 
-from langchain.tools import BaseTool as LangBaseTool
-from langchain_community.tools import (WikipediaQueryRun, PubmedQueryRun,
+#from crewai import BaseTool as CrewBaseTool
+from crewai.tools.base_tool import BaseTool as CrewBaseTool
+from crewai.tools.base_tool import BaseTool as LangBaseTool
+
+from typing import Any,Type, Union
+from crewai.agents.parser import AgentAction
+
+#from crewai.tools import BaseTool as LangBaseTool
+#from crewai.tools import (DirectoryReadTool, FileReadTool,SerperDevTool,WebsiteSearchTool)
+from langchain_community.tools import (WikipediaQueryRun, #PubmedQueryRun,
                                        YouTubeSearchTool, OpenWeatherMapQueryRun)
-from langchain_community.utilities import SearxSearchWrapper
-from langchain_community.tools import DuckDuckGoSearchRun, SearxSearchRun
-from langchain_community.agent_toolkits.jira.toolkit import JiraToolkit
-from langchain_community.agent_toolkits.github.toolkit import GitHubToolkit
-from langchain_community.tools.arxiv.tool import ArxivQueryRun
-from langchain_community.tools.google_trends.tool import GoogleTrendsQueryRun
-from langchain_community.utilities.google_trends import GoogleTrendsAPIWrapper
-from src.doc_gen.tools.tool_data import DIALOGUE_SAMPLES
 
 from pydantic import BaseModel, Field, field_validator
+from langchain_community.tools.arxiv.tool import ArxivQueryRun
+from langchain_community.tools import DuckDuckGoSearchRun, SearxSearchRun
+from crewagent.tools.tool_data import DIALOGUE_SAMPLES
+
+
+# class MyCustomToolInput(BaseModel):
+#     """Input schema for MyCustomTool."""
+#     argument: str = Field(..., description="Description of the argument.")
+
+# class MyCustomTool(BaseTool):
+#     name: str = "Name of my tool"
+#     description: str = (
+#         "Clear description for what this tool is useful for, your agent will need this information to use it."
+#     )
+#     args_schema: Type[BaseModel] = MyCustomToolInput
+
+#     def _run(self, argument: str) -> str:
+#         # Implementation goes here
+#         return "this is an example of a tool output, ignore it and move along."
+
 
 
 def final_parser(answer: AgentAction):
@@ -33,9 +46,20 @@ def final_parser(answer: AgentAction):
     except:
         print(answer.text)
 
+# def final_parser(answer: AgentAction):
+#     fixed_prompt = "Once all necessary information is gathered:"
+#     try:
+#         if "Final Answer:" in answer.result and "Action" in answer.result:
+#             processed = fixed_prompt + "\n\n" + answer.result.split(fixed_prompt)[1]
+#             answer.result = processed
+#     except AttributeError:
+#         print("Error: 'ToolResult' object does not have 'result' attribute.")
+
+
+
 class CrewQuery(BaseModel):
-    query: str = Field(...)
-    
+    query: str = Field(..., description="Medical query to search in PubMed")
+
     @field_validator("query", mode="before")
     @classmethod
     def dict_to_str(cls, v) -> str:
@@ -44,16 +68,16 @@ class CrewQuery(BaseModel):
             if "query" in v:
                 v = v["query"]
         return str(v["title"]) if isinstance(v, dict) else str(v)
+    
+# class CrewQuery(BaseModel):
+#     query: str = Field(..., description="Medical query to search in PubMed")
 
-class CustomTool(CrewBaseTool):
-    name: str = "Name of my tool"
-    description: str = (
-        "Clear description for what this tool is useful for, you agent will need this information to use it."
-    )
+#     @classmethod
+#     def model_rebuild(cls):
+#         super().model_rebuild()
 
-    def run(self, *args: Any, **kwargs: Any) -> Any:
-        print(f"Using Tool: {self.name}")
-        return self._run(*args, **kwargs)
+# CrewQuery.model_rebuild()  # 모델 재구성
+
 
 
 class MedicalDocumentTemplateTool(CrewBaseTool):
@@ -93,9 +117,7 @@ class MedicalDialogueSampleTool(CrewBaseTool):
         # 다양한 보고서 유형에 따른 템플릿 반환
 		return f"""<example>\n{random.choice(DIALOGUE_SAMPLES).strip()}\n</example>"""
 
-class QueryProcessor(CrewBaseTool):
-    runnable_tool: LangBaseTool | CrewBaseTool
-    
+class QueryProcessor(CrewBaseTool):        
     def _check_query(self, query: str) -> bool:
         if isinstance(query, dict):
             if "query" in query:
@@ -112,11 +134,18 @@ class QueryProcessor(CrewBaseTool):
         print(type(query), query)
         return self.runnable_tool.run(query)
 
-class PubmedTool(QueryProcessor):
-    runnable_tool: LangBaseTool | CrewBaseTool = PubmedQueryRun()
-    name: str = runnable_tool.name
-    description: str = runnable_tool.description
-    args_schema: Type[BaseModel] = CrewQuery
+# class PubmedTool(QueryProcessor):
+#     runnable_tool: LangBaseTool | CrewBaseTool = PubmedQueryRun()
+#     name: str = runnable_tool.name
+#     description: str = runnable_tool.description
+#     args_schema: Type[BaseModel] = CrewQuery
+
+
+# class PubmedTool(QueryProcessor):
+#     runnable_tool: CrewBaseTool = PubmedQueryRun()
+#     name: str = runnable_tool.name
+#     description: str = runnable_tool.description
+#     args_schema: Type[BaseModel] = CrewQuery  # pydantic 2.x 호환
 
 class ArxivTool(QueryProcessor):
     runnable_tool: LangBaseTool | CrewBaseTool = ArxivQueryRun()
@@ -124,9 +153,10 @@ class ArxivTool(QueryProcessor):
     description: str = runnable_tool.description
     args_schema: Type[BaseModel] = CrewQuery
 
-class WebSearchTool(QueryProcessor):
+class DuckDuckGoSearchRun(QueryProcessor):
     runnable_tool: LangBaseTool | CrewBaseTool = DuckDuckGoSearchRun()
     name: str = runnable_tool.name
     description: str= runnable_tool.description
     args_schema: Type[BaseModel] = CrewQuery
+
 

@@ -1,3 +1,4 @@
+
 Domain_Searcher:
   role: >
     Medical Domain Expert
@@ -41,3 +42,4 @@ Medical_Report_Writer:
     Create clear and comprehensive medical reports based on analyzed patient consultations, following the required report structure.
   backstory: >
     You specialize in transforming structured medical data into well-organized reports that are easy for healthcare professionals to read and understand.
+

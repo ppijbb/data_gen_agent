@@ -36,89 +36,531 @@ conversation_generation_task:
     ..........(more than 20 turns)
     </example>
 
+# intent_extraction_task:
+#   agent: medical_intent_extractor
+#   description: >
+#     Analyze the generated doctor-patient conversation and extract key medical intents.
+#     Identify and categorize intentions such as symptom reporting, diagnosis requests, treatment discussions, and follow-up arrangements.
+#     Intent should be a simple word only. DO NOT BREAK DOWN THE INTENTS, JUST LIST UP THE INTENTS.
+#     **Ensure that multiple keywords under the same category are combined into a single row, separated by commas (`,`).**
+#     The output **must** be formatted in a structured Markdown table as follows:
+    
+    # | 분류 | 키워드 |
+    # |------|--------|    
+    # | 방문 목적 |  intent keyword |
+    # | 증상 보고 |  intent keyword |
+    # | 진료/상담 내용 | intent keyword |
+    # | 치료 계획 |  intent keyword |
+    # | 방문 일정 및 비용 |  intent keyword |
+    # | 비용 |  intent keyword |
+#     ---
+#     **Ensure proper Markdown formatting and spacing. Do not return plain text or bullet points.**
+#     Let's focus on the key intents expressed in the conversation and categorize them accordingly.
+#   expected_output: >
+#     A structured list of identified medical intents, each categorized and briefly explained.
+#     The output should follow this format:
+    
+#     | 분류 | 키워드 |
+#     |------|--------|
+#     | 방문 목적 | intent keyword |
+#     | 증상 보고 | intent keyword |
+#     | 진료/상담 내용 | intent keyword |
+#     | 치료 계획 | intent keyword |
+#     | 방문 일정 및 비용 | intent keyword |
+#     | 비용 |  intent keyword |
+#     The output should include the context in which each intent was expressed.(target language: korean)
 
-intent_extraction_task:
-  agent: medical_intent_extractor
-  description: >
-    Analyze the generated doctor-patient conversation and extract key medical intents.
-    Identify and categorize intentions such as symptom reporting, diagnosis requests, treatment discussions, and follow-up arrangements.
-    Intent should be a simple word only. DO NOT BREAK DOWN THE INTENTS, JUST LIST UP THE INTENTS.
-    Follow the format below:
-      * 방문 목적
-          - intent keyword
-          - intent keyword
-            ...
-      * 증상 보고
-          - intent keyword
-          - intent keyword
-            ...
-      * 진료/상담 내용
-          - intent keyword
-          - intent keyword
-            ...
-      * 치료 계획
-          - intent keyword
-          - intent keyword
-            ...
-      * 방문 일정 및 비용
-          - intent keyword
-          - intent keyword
-            ...
-      ---
-      Let's focus on the key intents expressed in the conversation and categorize them accordingly.
-  expected_output: >
-    A structured list of identified medical intents, each categorized and briefly explained.
-    The output should include the context in which each intent was expressed.(target language: korean)
-
-consultation_analysis_task:
-  agent: medical_interpreter
-  description: >
-    Analyze the doctor's consultation with the patient and extract key details such as symptoms, diagnosis, and treatment plans.
-    The analysis should focus on identifying the most relevant information for creating a medical report.
-    Extract the following information from the conversation:
-    <example>
-    1. 방문목적: ...
-    2. 구강상태: ... 13번과 16번 치아 상태가 안좋음
-    3. 구강상태에 대한 치료 방안
-        - 상악 전체 틀니
-        - 임플란트 지지 틀니
-        ...
-    4. 상담내용
-        - 설명된 치료 상세내용
-            - 상악 전체 틀니: 전체 턱에 걸쳐서 장착하는 보철물
-            - 임플란트 지지틀니: 임플란트를 식립한 후 임플란트에 틀니를 장착
-            ...
-        - 진행 예정 치료 및 일정
-            - 임플란트 지지 틀니
-        - 총 비용
-            - 240만원(120만원 씩 두개)
-            ...
-    </example>
-  expected_output: >
-    A structured set of information extracted from the conversation, including the patient's symptoms, diagnosis, and any prescribed treatments or follow-up recommendations.(target language: korean)
+# intent_extraction_task:
+#   agent: medical_intent_extractor
+#   description: >
+#     Analyze the generated doctor-patient conversation and extract key medical intents.
+#     Identify and categorize intentions such as symptom reporting, diagnosis requests, treatment discussions, and follow-up arrangements.
+#     Intent should be a simple word only. DO NOT BREAK DOWN THE INTENTS, JUST LIST UP THE INTENTS.
+    
+#     **Ensure that multiple keywords under the same category are combined into a single tag, separated by commas (`,`).**   
+#     The output **must** be formatted as an XML document as follows:
+    
+#     ```xml
+#     <?xml version="1.0" encoding="UTF-8"?>
+    # <진료정보>
+    #     <방문목적>intent keyword</방문목적>
+    #     <증상보고>intent keyword</증상보고>
+    #     <진료상담내용>intent keyword</진료상담내용>
+    #     <치료계획>intent keyword</치료계획>
+    #     <방문일정>intent keyword</방문일정>
+    #     <비용>intent keyword</비용>
+    # </진료정보>
+#     ```
+#     **Ensure proper XML syntax and formatting. Do not return plain text or bullet points.**
+  
+#   expected_output: >
+#     A structured XML document containing identified medical intents, each categorized under the appropriate tags.
+#     The output should follow this format:
+    
+#     ```xml
+#     <?xml version="1.0" encoding="UTF-8"?>
+#     <진료정보>
+#         <방문목적>intent keyword</방문목적>
+#         <증상보고>intent keyword</증상보고>
+#         <진료상담내용>intent keyword</진료상담내용>
+#         <치료계획>intent keyword</치료계획>
+#         <방문일정>intent keyword</방문일정>
+#         <비용>intent keyword</비용>
+#     </진료정보>
+#     ```   
+#     The output should be in **Korean** and must ensure that multiple keywords under the same category are separated by commas.
 
 
-report_generation_task:
-  agent: medical_report_writer
-  description: >
-    Based on the analyzed consultation, generate a structured medical report that includes diagnosis, treatment plan, and other relevant patient information in the required format.
-    Report must be written in a professional manner and include all necessary sections with a simple word only.
-    Final report would be formatted with HPI report. If No data in the conversation, you can just pass blank the section.
-    - C.C(Chief Complaint)
-    - Hx(History of Present Illness)
-    - ROS(Review of Systems)
-    - PMH(Past Medical History)
-    - PSH(Past Surgical History)
-    - Medications
-    - Allergies
-    - FH(Family History)
-    - SH(Social History)
-    - PE(Physical Examination)
-    - Lab Data
-    - Assessment
-    - Plan
-  expected_output: >
-    A complete medical report formatted according to the specified guidelines, including sections for patient symptoms, diagnosis, treatments, and follow-up recommendations.(target language: korean)
+# intent_extraction_task:
+#   agent: medical_intent_extractor
+#   description: >
+#     Analyze the generated doctor-patient conversation and extract key medical intents.
+#     Identify and categorize intentions such as symptom reporting, diagnosis requests, treatment discussions, and follow-up arrangements.
+#     Intent should be a simple word only. DO NOT BREAK DOWN THE INTENTS, JUST LIST UP THE INTENTS.
+#     **Ensure that multiple keywords under the same category are combined into a single row, separated by commas (`,`).**
+#     The output **must** be formatted in a structured Markdown as follows:
+    
+#     ## 진료정보
+    
+#     * 방문 목적 :  intent keyword
+#     * 증상 보고 :  intent keyword
+#     * 진료/상담 내용 : intent keyword
+#     * 치료 계획 :  intent keyword
+#     * 방문 일정 및 비용 : intent keyword
+#     * 비용 : intent keyword
+#     ---
+#     **Ensure proper Markdown formatting and spacing. Do not return plain text or bullet points.**
+#     Let's focus on the key intents expressed in the conversation and categorize them accordingly.
+  
+#   expected_output: >
+#     A structured list of identified medical intents, each categorized and briefly explained.
+#     The output should follow this format:
+
+    # ## 진료정보
+    
+    # * 방문 목적 :  intent keyword
+    # * 증상 보고 :  intent keyword
+    # * 진료/상담 내용 : intent keyword
+    # * 치료 계획 :  intent keyword
+    # * 방문 일정 및 비용 : intent keyword
+    # * 비용 : intent keyword
+
+#     The output should include the context in which each intent was expressed.(target language: korean)
+
+
+
+# simple_comments:
+#   agent: medical_intent_extractor
+#   description: >
+#     Analyze the generated doctor-patient conversation and extract subjective information reported by the patient.
+#     This document is designed to systematically record key information during a patient's medical consultation.
+#     It includes the patient's chief complaint (CC), treatment details (Tx), special notes and communications (Memo), and future treatment plan (Next).
+#     | 항목 | 설명 |
+#     |------|--------|
+#     | CC | 예: 환자가 호소하는 주 증상, 환자가 표현하는 그대로 작성 |    
+#     | Tx  | 예: 치료내용 |
+#     | Memo | 예: 보호자분이 환아에게 전해 달라고 했던 말, 특이사항, 병력/진료실 전달사항 등 기재 |
+#     | Next | 예: 다음 내원 시기, 다음에 할 치료 내용 |
+#     ---
+
+#   expected_output: >
+#     The output should follow this format:
+#     | 항목 | 설명 |
+#     |------|--------|
+#     | CC | 예: 환자가 호소하는 주 증상, 환자가 표현하는 그대로 작성 |    
+#     | Tx | 예: 치료내용 |
+#     | Memo | 예: 보호자분이 환아에게 전해 달라고 했던 말, 특이사항, 병력/진료실 전달사항 등 기재 |
+#     | Next | 예: 다음 내원 시기, 다음에 할 치료 내용 |
+#     The output should include the context in which each intent was expressed.(target language: korean)    
+
+
+# consultation_analysis_task:
+#   agent: medical_interpreter
+#   description: >
+#     Analyze the doctor's consultation with the patient and extract key details such as symptoms, diagnosis, and treatment plans.
+#     The analysis should focus on identifying the most relevant information for creating a medical report.
+    
+#     The output **must** be formatted in a structured Markdown table, following this format:
+
+#     **1. 방문 목적**
+
+#     | 항목 | 내용 |
+#     |------|------|
+#     | 방문 목적 | [예: 치아 통증, 정기 검진] |
+
+#     **2. 구강 상태**
+
+#     | 항목 | 내용 |
+#     |------|------|
+#     | 상태 설명 | [예: 13번과 16번 치아 상태 악화] |
+
+#     **3. 구강 상태에 대한 치료 방안**
+
+#     | 치료 옵션 | 설명 |
+#     |----------|------|
+#     | 상악 전체 틀니 | 전체 턱에 걸쳐서 장착하는 보철물 |
+#     | 임플란트 지지 틀니 | 임플란트를 식립한 후 임플란트에 틀니를 장착 |
+
+#     **4. 상담 내용**
+
+#     | 항목 | 내용 |
+#     |------|------|
+#     | 진행 예정 치료 및 일정 | [예: 임플란트 지지 틀니] |
+#     | 총 비용 | [예: 240만원 (120만원 x 2)] |
+#     **Ensure proper Markdown formatting and spacing. Do not return plain text or bullet points.**
+  
+#   expected_output: >
+#     The structured Markdown table above, formatted for clarity and readability.
+#     The output should categorize extracted information under structured sections such as symptoms, diagnosis, and treatment recommendations.
+#     The output should follow this format:
+#     **1. 방문 목적**
+
+#     | 항목 | 내용 |
+#     |------|------|
+#     | 방문 목적 | [예: 치아 통증, 정기 검진] |
+
+#     **2. 구강 상태**
+
+#     | 항목 | 내용 |
+#     |------|------|
+#     | 상태 설명 | [예: 13번과 16번 치아 상태 악화] |
+
+#     **3. 구강 상태에 대한 치료 방안**
+
+#     | 치료 옵션 | 설명 |
+#     |----------|------|
+#     | 상악 전체 틀니 | 전체 턱에 걸쳐서 장착하는 보철물 |
+#     | 임플란트 지지 틀니 | 임플란트를 식립한 후 임플란트에 틀니를 장착 |
+
+#     **4. 상담 내용**
+
+#     | 항목 | 내용 |
+#     |------|------|
+#     | 진행 예정 치료 및 일정 | [예: 임플란트 지지 틀니] |
+#     | 총 비용 | [예: 240만원 (120만원 x 2)] |
+
+# consultation_analysis_task:
+#   agent: medical_interpreter
+#   description: >
+#     Analyze the doctor's consultation with the patient and extract key details such as symptoms, diagnosis, and treatment plans.
+#     The analysis should focus on identifying the most relevant information for creating a structured medical report.
+    
+#     The output **must** be formatted as an XML document as follows:
+    
+#     ```xml
+#     <?xml version="1.0" encoding="UTF-8"?>
+#     <진료분석>
+#         <방문목적>
+#         치아 통증, 정기 검진
+#         </방문목적>
+#         <구강상태>
+#             13번과 16번 치아 상태 악화
+#         </구강상태>
+#         <구강치료방안>
+#             <치료옵션>
+#                 상악 전체 틀니
+#             </치료옵션>
+#             <치료옵션>
+#                 임플란트 지지 틀니
+#             </치료옵션>
+#         </구강치료방안>
+#         <상담내용>
+#             <진행예정치료>
+#                 진행 예정 치료 및 일정
+#             </진행예정치료>
+#             <총비용>
+#                 240만원 (120만원 x 2)
+#             </총비용>
+#         </상담내용>
+#     </진료분석>
+#     ```
+    
+#     **Ensure proper XML syntax and formatting. Do not return plain text or bullet points.**
+#   expected_output: >
+#     A structured XML document containing extracted details from the consultation, categorized under appropriate tags.
+    
+#     The output **must** be formatted as an XML document as follows:
+    
+#     ```xml
+#     <?xml version="1.0" encoding="UTF-8"?>
+#     <진료분석>
+#         <방문목적>
+#         치아 통증, 정기 검진
+#         </방문목적>
+#         <구강상태>
+#             13번과 16번 치아 상태 악화
+#         </구강상태>
+#         <구강치료방안>
+#             <치료옵션>
+#                 상악 전체 틀니
+#             </치료옵션>
+#             <치료옵션>
+#                 임플란트 지지 틀니
+#             </치료옵션>
+#         </구강치료방안>
+#         <상담내용>
+#             <진행예정치료>
+#                 진행 예정 치료 및 일정
+#             </진행예정치료>
+#             <총비용>
+#                 240만원 (120만원 x 2)
+#             </총비용>
+#         </상담내용>
+#     </진료분석>
+#     ```
+    
+#     The output should be written in **Korean** and must follow correct XML syntax.
+
+# consultation_analysis_task:
+#   agent: medical_interpreter
+#   description: >
+#     Analyze the doctor's consultation with the patient and extract key details such as symptoms, diagnosis, and treatment plans.
+#     The analysis should focus on identifying the most relevant information for creating a medical report.
+    
+#     The output **must** be formatted in a structured Markdown, following this format:
+
+#     ## 진료 요약
+
+#     ### 방문 목적
+#     방문 목적 : 예: 치아 통증, 정기 검진
+
+#     ### 구강 상태
+#     상태 설명 : 예: 13번과 16번 치아 상태 악화
+
+#     ### 구강 상태에 대한 치료 방안
+#     1. 상악 전체 틀니 : 전체 턱에 걸쳐서 장착하는 보철물
+#     2. 임플란트 지지 틀니 : 임플란트를 식립한 후 임플란트에 틀니를 장착
+
+#     ### 상담 내용
+#     진행 예정 치료 및 일정 : 예: 임플란트 지지 틀니
+    
+#     ### 비용 
+#     총 비용 : 예: 240만원 (120만원 x 2)
+
+#     **Ensure proper Markdown formatting and spacing. Do not return plain text or bullet points.**
+  
+#   expected_output: >
+#     The structured Markdown table above, formatted for clarity and readability.
+#     The output should categorize extracted information under structured sections such as symptoms, diagnosis, and treatment recommendations.
+#     The output should follow this format:
+    
+#     ## 진료 요약
+
+#     ### 방문 목적
+#     방문 목적 : 예: 치아 통증, 정기 검진
+
+#     ### 구강 상태
+#     상태 설명 : 예: 13번과 16번 치아 상태 악화
+
+#     ### 구강 상태에 대한 치료 방안
+#     1. 상악 전체 틀니 : 전체 턱에 걸쳐서 장착하는 보철물
+#     2. 임플란트 지지 틀니 : 임플란트를 식립한 후 임플란트에 틀니를 장착
+
+#     ### 상담 내용
+#     진행 예정 치료 및 일정 : 예: 임플란트 지지 틀니
+    
+#     ### 비용 
+#     총 비용 : 예: 240만원 (120만원 x 2)
+
+
+# report_generation_task:
+#   agent: medical_report_writer
+#   description: >
+#     Based on the analyzed consultation, generate a structured medical report that includes diagnosis, treatment plan, and other relevant patient information in the required format.
+#     Report must be written in a professional manner and include all necessary sections with a simple word only.
+#     Final report would be formatted with HPI report. If No data in the conversation, you can just pass blank the section.
+    
+#     The report **must** be written in a structured Markdown table format as follows:
+#     ## 의료 보고서
+        
+#         | 항목 | 내용 |
+#         |------|------|
+#         | Chief Complaint(C.C)| 예: 치아 통증, 출혈 |
+#         | History of Present Illness (Hx) | 예: 2주간 지속된 치아 통증 |
+#         | Review of Systems (ROS)| 예: 발열 없음 |
+#         | Past Medical History (PMH)| 예: 고혈압, 당뇨 |
+#         | Past Surgical History (PSH) | 예: 없음 |
+#         | Medications | 예: 고혈압 약 |
+#         | Allergies | 예: 페니실린 알레르기 없음 |
+#         | Family History (FH) | 예: 부모님 고혈압 |
+#         | Social History (SH) | 예: 흡연 10년 |
+#         | Physical Examination (PE) | 예: 구강 점막 염증 있음 |
+#         | Lab Data | 예: 혈액 검사 정상 |
+#         | Assessment | 예: 충치, 치은염 |
+#         | Plan | 예: 스케일링, 충치 치료, 치은 염증 치료 |
+
+#   expected_output: >
+#     A structured Markdown table-based medical report following the provided format.
+#     A complete medical report formatted according to the specified guidelines, including sections for patient symptoms, diagnosis, treatments, and follow-up recommendations.(target language: korean)
+#     The output **must** be written written in Korean.
+    
+#     The report **must** be written in a structured Markdown table format as follows:
+#         ## 의료 보고서
+        
+#         | 항목 | 내용 |
+#         |------|------|
+#         | Chief Complaint(C.C)| 예: 치아 통증, 출혈 |
+#         | History of Present Illness (Hx) | 예: 2주간 지속된 치아 통증 |
+#         | Review of Systems (ROS)| 예: 발열 없음 |
+#         | Past Medical History (PMH)| 예: 고혈압, 당뇨 |
+#         | Past Surgical History (PSH) | 예: 없음 |
+#         | Medications | 예: 고혈압 약 |
+#         | Allergies | 예: 페니실린 알레르기 없음 |
+#         | Family History (FH) | 예: 부모님 고혈압 |
+#         | Social History (SH) | 예: 흡연 10년 |
+#         | Physical Examination (PE) | 예: 구강 점막 염증 있음 |
+#         | Lab Data | 예: 혈액 검사 정상 |
+#         | Assessment | 예: 충치, 치은염 |
+#         | Plan | 예: 스케일링, 충치 치료, 치은 염증 치료 |
+
+
+# report_generation_task:
+#   agent: medical_report_writer
+#   description: >
+#     Based on the analyzed consultation, generate a structured medical report that includes diagnosis, treatment plan, and other relevant patient information in the required format.
+#     Report must be written in a professional manner and include all necessary sections with a simple word only.
+#     Final report would be formatted with HPI report. If No data in the conversation, you can just pass blank the section.
+    
+#     The output **must** be formatted as an XML document as follows:
+#     <의료보고서>
+#         <ChiefComplaint>
+#           예: 치아 통증, 출혈
+#         </ChiefComplaint>
+#         <HistoryOfPresentIllness>
+#             예: 2주간 지속된 치아 통증
+#         </HistoryOfPresentIllness>
+#         <ReviewOfSystems>
+#             예: 발열 없음
+#         </ReviewOfSystems>
+#         <PastMedicalHistory>
+#             예: 고혈압, 당뇨
+#         </PastMedicalHistory>
+#         <PastSurgicalHistory>
+#             예: 없음
+#         </PastSurgicalHistory>
+#         <Medications>
+#             예: 고혈압 약
+#         </Medications>
+#         <Allergies>
+#             예: 페니실린 알레르기 없음
+#         </Allergies>
+#         <FamilyHistory>
+#             예: 부모님 고혈압
+#         </FamilyHistory>
+#         <SocialHistory>
+#             예: 흡연 10년
+#         </SocialHistory>
+#         <PhysicalExamination>
+#             예: 구강 점막 염증 있음
+#         </PhysicalExamination>
+#         <LabData>
+#             예: 혈액 검사 정상
+#         </LabData>
+#         <Assessment>           
+#             예: 충치, 치은염
+#         </Assessment>
+#         <Plan>
+#             예: 스케일링, 충치 치료, 치은 염증 치료
+#         </Plan>
+#     </의료보고서>
+
+
+#   expected_output: >
+#     A structured Markdown table-based medical report following the provided format.
+#     A complete medical report formatted according to the specified guidelines, including sections for patient symptoms, diagnosis, treatments, and follow-up recommendations.(target language: korean)
+#     The output **must** be written written in Korean.
+    
+#     The output **must** be formatted as an XML document as follows:
+#     <의료보고서>
+#         <ChiefComplaint>
+#           예: 치아 통증, 출혈
+#         </ChiefComplaint>
+#         <HistoryOfPresentIllness>
+#             예: 2주간 지속된 치아 통증
+#         </HistoryOfPresentIllness>
+#         <ReviewOfSystems>
+#             예: 발열 없음
+#         </ReviewOfSystems>
+#         <PastMedicalHistory>
+#             예: 고혈압, 당뇨
+#         </PastMedicalHistory>
+#         <PastSurgicalHistory>
+#             예: 없음
+#         </PastSurgicalHistory>
+#         <Medications>
+#             예: 고혈압 약
+#         </Medications>
+#         <Allergies>
+#             예: 페니실린 알레르기 없음
+#         </Allergies>
+#         <FamilyHistory>
+#             예: 부모님 고혈압
+#         </FamilyHistory>
+#         <SocialHistory>
+#             예: 흡연 10년
+#         </SocialHistory>
+#         <PhysicalExamination>
+#             예: 구강 점막 염증 있음
+#         </PhysicalExamination>
+#         <LabData>
+#             예: 혈액 검사 정상
+#         </LabData>
+#         <Assessment>           
+#             예: 충치, 치은염
+#         </Assessment>
+#         <Plan>
+#             예: 스케일링, 충치 치료, 치은 염증 치료
+#         </Plan>
+#     </의료보고서>
+
+# report_generation_task:
+#   agent: medical_report_writer
+#   description: >
+#     Based on the analyzed consultation, generate a structured medical report that includes diagnosis, treatment plan, and other relevant patient information in the required format.
+#     Report must be written in a professional manner and include all necessary sections with a simple word only.
+#     Final report would be formatted with HPI report. If No data in the conversation, you can just pass blank the section.
+    
+#     The report **must** be written in a structured Markdown format as follows:
+    
+#     ## 의료 보고서
+
+#     * Chief Complaint(C.C) : 예: 치아 통증, 출혈 
+#     * History of Present Illness (Hx) : 예: 2주간 지속된 치아 통증 
+#     * Review of Systems (ROS) : 예: 발열 없음 
+#     * Past Medical History (PMH) : 예: 고혈압, 당뇨 
+#     * Past Surgical History (PSH) : 예: 없음 
+#     * Medications : 예: 고혈압 약 
+#     * Allergies : 예: 페니실린 알레르기 없음 
+#     * Family History (FH) : 예: 부모님 고혈압 
+#     * Social History (SH) : 예: 흡연 10년 
+#     * Physical Examination (PE) : 예: 구강 점막 염증 있음 
+#     * Lab Data : 예: 혈액 검사 정상 
+#     * Assessment : 예: 충치, 치은염 
+#     * Plan : 예: 스케일링, 충치 치료, 치은 염증 치료 
+
+#   expected_output: >
+#     A structured Markdown table-based medical report following the provided format.
+#     A complete medical report formatted according to the specified guidelines, including sections for patient symptoms, diagnosis, treatments, and follow-up recommendations.(target language: korean)
+#     The output **must** be written written in Korean.
+    
+#     The report **must** be written in a structured Markdown format as follows:
+
+#     ## 의료 보고서
+
+#     * Chief Complaint(C.C) : 예: 치아 통증, 출혈 
+#     * History of Present Illness (Hx) : 예: 2주간 지속된 치아 통증 
+#     * Review of Systems (ROS) : 예: 발열 없음 
+#     * Past Medical History (PMH) : 예: 고혈압, 당뇨 
+#     * Past Surgical History (PSH) : 예: 없음 
+#     * Medications : 예: 고혈압 약 
+#     * Allergies : 예: 페니실린 알레르기 없음 
+#     * Family History (FH) : 예: 부모님 고혈압 
+#     * Social History (SH) : 예: 흡연 10년 
+#     * Physical Examination (PE) : 예: 구강 점막 염증 있음 
+#     * Lab Data : 예: 혈액 검사 정상 
+#     * Assessment : 예: 충치, 치은염 
+#     * Plan : 예: 스케일링, 충치 치료, 치은 염증 치료 
+
 
 treatment_searching_task:
   agent: domain_searcher
@@ -137,3 +579,754 @@ treatment_searching_task:
     Go! Find the most recent and effective treatment procedures for the patient's condition.
   expected_output: >
     Sujest the treatment procedure note.
+    The output **must** be written written in Korean.
+
+
+
+
+
+### 여기서부턴 soap
+# soap_subjective_task:
+#   agent: medical_intent_extractor
+#   description: >
+#     Analyze the generated doctor-patient conversation and extract subjective information reported by the patient.
+#     Identify key symptoms, onset time, duration, and severity.
+#     Document the patient’s medical history and pre-existing conditions.
+#     Include the patient's expectations and concerns regarding treatment.
+#     If No data in the conversation, you can just pass blank the section.
+
+#     **Ensure that multiple keywords under the same category are combined into a single row, separated by commas (`,`).**
+#     The output **must** be formatted in a structured Markdown table as follows:
+
+    # ## 환자의 건강 상태 및 증상
+
+    # | 항목 | 설명 |
+    # |------|--------|    
+    # | 주요 증상 | 예: 환자가 직접 느끼는 통증, 불편함, 이상 증상 (예: 치아 통증, 시림, 출혈 등)|
+    # | 증상 발생 시기 및 기간 | 예: 증상의 시작, 지속 시간 |
+    # | 통증 강도 | 예: 환자가 직접 느끼는 불편함 혹은 아픔의 정도 |
+    # | 병력 | 예: 환자가 제공한 과거 병력, 관련 병력 및 이전 치료법 |
+    # | 발생 시기, 지속 시간, 강도 | 예: 증상의 시작, 지속 시간, 강도 및 진행 |
+#     ---
+#   expected_output: >
+#     The output should follow this format:
+    
+#     ## 환자의 건강 상태 및 증상
+
+#     | 항목 | 설명 |
+#     |------|--------|    
+#     | 주요 증상 | 예: 환자가 직접 느끼는 통증, 불편함, 이상 증상 (예: 치아 통증, 시림, 출혈 등)|
+#     | 증상 발생 시기 및 기간 | 예: 증상의 시작, 지속 시간 |
+#     | 통증 강도 | 예: 환자가 직접 느끼는 불편함 혹은 아픔의 정도 |
+#     | 병력 | 예: 환자가 제공한 과거 병력, 관련 병력 및 이전 치료법 |
+#     | 발생 시기, 지속 시간, 강도 | 예: 증상의 시작, 지속 시간, 강도 및 진행 |    
+#     The output should include the context in which each intent was expressed.(target language: korean)
+
+# soap_subjective_task:
+#   agent: medical_intent_extractor
+#   description: >
+#     Analyze the generated doctor-patient conversation and extract subjective information reported by the patient.
+#     Identify key symptoms, onset time, duration, and severity.
+#     Document the patient’s medical history and pre-existing conditions.
+#     Include the patient's expectations and concerns regarding treatment.
+#     If No data in the conversation, you can just pass blank the section.
+
+#     **Ensure that multiple keywords under the same category are combined into a single row, separated by commas (`,`).**
+#     The output **must** be formatted as an XML document as follows:
+
+#     <환자의건강상태및증상>
+#         <주요증상> 환자가 직접 느끼는 통증, 불편함, 이상 증상 (예: 치아 통증, 시림, 출혈 등) </주요증상>
+#         <증상발생시기및기간> 증상 발생 시기, 증상의 시작, 지속 시간 </증상발생시기및기간>
+#         <통증강도> 환자가 직접 느끼는 불편함 혹은 아픔의 정도 </통증강도>
+#         <병력> 환자가 제공한 과거 병력, 관련 병력 및 이전 치료법 </병력>
+#         <발생시기지속시간강도>증상의 시작, 지속 시간, 강도 </발생시기지속시간강도>
+#     <환자의건강상태및증상>
+
+#   expected_output: >
+#     The output should follow this format:ss
+    
+#     <환자의건강상태및증상>
+#         <주요증상> 환자가 직접 느끼는 통증, 불편함, 이상 증상 (예: 치아 통증, 시림, 출혈 등) </주요증상>
+#         <증상발생시기및기간> 증상 발생 시기, 증상의 시작, 지속 시간 </증상발생시기및기간>
+#         <통증강도> 환자가 직접 느끼는 불편함 혹은 아픔의 정도 </통증강도>
+#         <병력> 환자가 제공한 과거 병력, 관련 병력 및 이전 치료법 </병력>
+#         <발생시기지속시간강도>증상의 시작, 지속 시간, 강도 </발생시기지속시간강도>
+#     <환자의건강상태및증상>
+    
+#     The output should include the context in which each intent was expressed.(target language: korean)
+
+soap_subjective_task:
+  agent: medical_intent_extractor
+  description: >
+    Analyze the generated doctor-patient conversation and extract subjective information reported by the patient.
+    Identify key symptoms, onset time, duration, and severity.
+    Document the patient’s medical history and pre-existing conditions.
+    Include the patient's expectations and concerns regarding treatment.
+    If No data in the conversation, you can just pass blank the section.
+
+    **Ensure that multiple keywords under the same category are combined into a single row, separated by commas (`,`).**
+    The output **must** be formatted in a structured Markdown as follows:
+
+    ## 환자의 건강 상태 및 증상
+
+    환자가 설명하는 증상
+    
+    * 주요 증상 : 중상에 대한 환자가 직접 느끼는 통증, 불편함, 이상 증상 (예: 치아 통증, 시림, 출혈 등)
+    * 증상 발생 시기 및 기간 : 증사의 시작, 지속 시간
+    * 통증 강도 : 환자가 직접 느끼는 불편함 혹은 아픔의 정도
+    * 병력 : 환자가 제공한 과거 병력, 관련 병력 및 이전 치료법
+    * 발생 시기, 지속 시간, 강도 : 증상의 시작, 지속 시간, 강도 및 진행
+    
+  expected_output: >
+    The output should follow this format:
+    
+    ## 환자의 건강 상태 및 증상
+
+    * 주요 증상 : 중상에 대한 환자가 직접 느끼는 통증, 불편함, 이상 증상 (예: 치아 통증, 시림, 출혈 등)
+    * 증상 발생 시기 및 기간 : 증사의 시작, 지속 시간
+    * 통증 강도 : 환자가 직접 느끼는 불편함 혹은 아픔의 정도
+    * 병력 : 환자가 제공한 과거 병력, 관련 병력 및 이전 치료법
+    * 발생 시기, 지속 시간, 강도 : 증상의 시작, 지속 시간, 강도 및 진행
+    
+    The output should include the context in which each intent was expressed.(target language: korean)
+
+
+
+# soap_objective_task:
+#   agent: medical_intent_extractor
+#   description: >
+#     Analyze the generated doctor-patient conversation and extract key medical intents.
+#     Extract objective findings observed by the physician.
+#     Identify clinical examination results, including X-rays, CT scans, and lab tests.
+#     Document intraoral findings such as cavities, inflammation, swelling, or bleeding.
+#     Include measurable physical signs like blood pressure, temperature, or pulse rate.
+#     If No data in the conversation, you can just pass blank the section.
+    
+#     **Ensure that multiple keywords under the same category are combined into a single row, separated by commas (`,`).**
+#     The output **must** be formatted in a structured Markdown table as follows:
+
+    # ## 진료 소견 
+
+    # | 항목 | 설명 |
+    # |------|--------|    
+    # | 임상 소견 | 예: 의사가 직접 관찰한 객관적인 진료 소견 |
+    # | 진단 검사 결과 | 예: 영상 검사(X-ray, CT) 및 혈액 검사 등의 임상 검사 결과 |
+    # | 구강 내 진찰 소견 | 예: 충치, 염증, 부종, 출혈 여부 등 구강 내 상태 |
+    # | 생체 징후 | 예: 혈압, 체온, 맥박 등 환자의 건강 상태를 나타내는 수치 |
+    # | 객관적 신체 징후 | 예: 육안으로 확인 가능한 물리적 증상 및 신체적 징후 |
+#     ---
+
+#   expected_output: >
+#     The output should follow this format:
+    
+#     ## 진료 소견
+    
+#     | 항목 | 설명 |
+#     |------|--------|    
+#     | 임상 소견 | 예: 의사가 직접 관찰한 객관적인 진료 소견 |
+#     | 진단 검사 결과 | 예: 영상 검사(X-ray, CT) 및 혈액 검사 등의 임상 검사 결과 |
+#     | 구강 내 진찰 소견 | 예: 충치, 염증, 부종, 출혈 여부 등 구강 내 상태 |
+#     | 생체 징후 | 예: 혈압, 체온, 맥박 등 환자의 건강 상태를 나타내는 수치 |
+#     | 객관적 신체 징후 | 예: 육안으로 확인 가능한 물리적 증상 및 신체적 징후 |
+#     The output should include the context in which each intent was expressed.(target language: korean)    
+
+# soap_objective_task:
+#   agent: medical_intent_extractor
+#   description: >
+#     Analyze the generated doctor-patient conversation and extract key medical intents.
+#     Extract objective findings observed by the physician.
+#     Identify clinical examination results, including X-rays, CT scans, and lab tests.
+#     Document intraoral findings such as cavities, inflammation, swelling, or bleeding.
+#     Include measurable physical signs like blood pressure, temperature, or pulse rate.
+#     If No data in the conversation, you can just pass blank the section.
+    
+#     **Ensure that multiple keywords under the same category are combined into a single row, separated by commas (`,`).**
+#     The output **must** be formatted as an XML document as follows:
+
+    # <진료소견>
+    #   <임상소견>
+    #      의사가 직접 관찰한 객관적인 진료 소견
+    #   </임상소견>
+    #   <진단검사결과>
+    #       영상 검사(X-ray, CT) 및 혈액 검사 등의 임상 검사 결과
+    #   </진단검사결과>
+    #   <구강내진찰소견>
+    #       충치, 염증, 부종, 출혈 여부 등 구강 내 상태
+    #   </구강내진찰소견>
+    #   <생체징후>
+    #       혈압, 체온, 맥박 등 환자의 건강 상태를 나타내는 수치
+    #   </생체징후>
+    #   <객관적신체징후>
+    #       육안으로 확인 가능한 물리적 증상 및 신체적 징후
+    #   </객관적신체징후>
+    # </진료소견>
+
+#   expected_output: >
+#     The output should follow this format:
+    
+#     <진료소견>
+#       <임상소견>
+#          의사가 직접 관찰한 객관적인 진료 소견
+#       </임상소견>
+#       <진단검사결과>
+#           영상 검사(X-ray, CT) 및 혈액 검사 등의 임상 검사 결과
+#       </진단검사결과>
+#       <구강내진찰소견>
+#           충치, 염증, 부종, 출혈 여부 등 구강 내 상태
+#       </구강내진찰소견>
+#       <생체징후>
+#           혈압, 체온, 맥박 등 환자의 건강 상태를 나타내는 수치
+#       </생체징후>
+#       <객관적신체징후>
+#           육안으로 확인 가능한 물리적 증상 및 신체적 징후
+#       </객관적신체징후>
+#     </진료소견>
+#     The output should include the context in which each intent was expressed.(target language: korean)    
+
+soap_objective_task:
+  agent: medical_intent_extractor
+  description: >
+    Analyze the generated doctor-patient conversation and extract key medical intents.
+    Extract objective findings observed by the physician.
+    Identify clinical examination results, including X-rays, CT scans, and lab tests.
+    Document intraoral findings such as cavities, inflammation, swelling, or bleeding.
+    Include measurable physical signs like blood pressure, temperature, or pulse rate.
+    If No data in the conversation, you can just pass blank the section.
+    
+    **Ensure that multiple keywords under the same category are combined into a single row, separated by commas (`,`).**
+    The output **must** be formatted in a structured Markdown as follows:
+
+    ## 진료 소견 
+
+    ### 임상 소견 : 의사가 직접 관찰한 객관적인 진료 소견 
+        * 진단 검사 결과 : 영상 검사(X-ray, CT) 및 혈액 검사 등의 임상 검사 결과 
+        * 구강 내 진찰 소견 : 충치, 염증, 부종, 출혈 여부 등 구강 내 상태 
+        * 생체 징후 : 혈압, 체온, 맥박 등 환자의 건강 상태를 나타내는 수치 
+        * 객관적 신체 징후 : 육안으로 확인 가능한 물리적 증상 및 신체적 징후 
+    ---
+
+  expected_output: >
+    The output should follow this format:
+    
+    ## 진료 소견
+    
+    ### 임상 소견 : 의사가 직접 관찰한 객관적인 진료 소견 
+        * 진단 검사 결과 : 영상 검사(X-ray, CT) 및 혈액 검사 등의 임상 검사 결과 
+        * 구강 내 진찰 소견 : 충치, 염증, 부종, 출혈 여부 등 구강 내 상태 
+        * 생체 징후 : 혈압, 체온, 맥박 등 환자의 건강 상태를 나타내는 수치 
+        * 객관적 신체 징후 : 육안으로 확인 가능한 물리적 증상 및 신체적 징후 
+    The output should include the context in which each intent was expressed.(target language: korean)    
+
+
+
+# soap_assessment_task:
+#   agent: medical_intent_extractor
+#   description: >
+#     Analyze the generated doctor-patient conversation and extract key medical intents.
+#     Combine the patient's subjective symptoms and objective clinical findings to formulate a comprehensive assessment.
+#     Evaluate the patient's condition based on medical reasoning and differential diagnosis (DDx).
+#     Ensure that the final diagnosis (DX) is explicitly stated based on clinical evidence.
+
+#     **Ensure that multiple keywords under the same category are combined into a single row, separated by commas (`,`).**
+#     The output **must** be formatted in a structured Markdown table as follows:
+
+    # ## 환자 상태 종합 평가 및 진단
+
+    # | 항목 | 설명 |
+    # |------|--------|    
+    # | 진단명 | 예: 최종적인 진단명을 명확히 기재(Diagnosis, DX) | 
+    # | 종합적인 증상 평가 | 예: 환자의 주관적인 증상(Subjective)과 객관적인 진료 소견(Objective)을 종합하여 분석 |
+    # | 의학적 평가 | 예: 현재 증상의 원인을 평가하고 가능한 감별 진단(Differential Diagnosis, DDx)을 고려 |     
+    # ---
+
+#   expected_output: >
+#     The output should follow this format:
+
+#     ## 환자 상태 종합 평가 및 진단
+
+#     | 항목 | 설명 |
+#     |------|--------|
+#     | 진단명 | 예: 최종적인 진단명을 명확히 기재(Diagnosis, DX) |     
+#     | 종합적인 증상 평가 | 예: 환자의 주관적인 증상(Subjective)과 객관적인 진료 소견(Objective)을 종합하여 분석 |
+#     | 의학적 평가 | 예: 현재 증상의 원인을 평가하고 가능한 감별 진단(Differential Diagnosis, DDx)을 고려 |
+#     The output should include the context in which each intent was expressed.(target language: korean)    
+
+# soap_assessment_task:
+#   agent: medical_intent_extractor
+#   description: >
+#     Analyze the generated doctor-patient conversation and extract key medical intents.
+#     Combine the patient's subjective symptoms and objective clinical findings to formulate a comprehensive assessment.
+#     Evaluate the patient's condition based on medical reasoning and differential diagnosis (DDx).
+#     Ensure that the final diagnosis (DX) is explicitly stated based on clinical evidence.
+
+#     **Ensure that multiple keywords under the same category are combined into a single row, separated by commas (`,`).**
+#     The output **must** be formatted as an XML document as follows:
+
+    # <환자상태종합평가및진단>
+    #     <진단명>
+    #         최종적인 진단명을 명확히 기재(Diagnosis, DX)
+    #     </진단명>
+    #     <종합적인증상평가>
+    #         환자의 주관적인 증상(Subjective)과 객관적인 진료 소견(Objective)을 종합하여 분석
+    #     </종합적인증상평가>
+    #     <의학적평가>
+    #         현재 증상의 원인을 평가하고 가능한 감별 진단(Differential Diagnosis, DDx)을 고려
+    #     </의학적평가>
+    # </환자상태종합평가및진단>
+
+#   expected_output: >
+#     The output should follow this format:
+
+#     <환자상태종합평가및진단>
+#         <진단명>
+#             최종적인 진단명을 명확히 기재(Diagnosis, DX)
+#         </진단명>
+#         <종합적인증상평가>
+#             환자의 주관적인 증상(Subjective)과 객관적인 진료 소견(Objective)을 종합하여 분석
+#         </종합적인증상평가>
+#         <의학적평가>
+#             현재 증상의 원인을 평가하고 가능한 감별 진단(Differential Diagnosis, DDx)을 고려
+#         </의학적평가>
+#     </환자상태종합평가및진단>
+#     The output should include the context in which each intent was expressed.(target language: korean)    
+
+soap_assessment_task:
+  agent: medical_intent_extractor
+  description: >
+    Analyze the generated doctor-patient conversation and extract key medical intents.
+    Combine the patient's subjective symptoms and objective clinical findings to formulate a comprehensive assessment.
+    Evaluate the patient's condition based on medical reasoning and differential diagnosis (DDx).
+    Ensure that the final diagnosis (DX) is explicitly stated based on clinical evidence.
+
+    **Ensure that multiple keywords under the same category are combined into a single row, separated by commas (`,`).**
+    The output **must** be formatted in a structured Markdown as follows:
+
+    ## 환자 상태 종합 평가 및 진단
+
+    ### 진단명 : 최종적인 진단명을 명확히 기재(Diagnosis, DX)
+        * 종합적인 증상 평가 : 환자의 주관적인 증상(Subjective)과 객관적인 진료 소견(Objective)을 종합하여 분석
+        * 의학적 평가 : 현재 증상의 원인을 평가하고 가능한 감별 진단(Differential Diagnosis, DDx)을 고려     
+    ---
+
+  expected_output: >
+    The output should follow this format:
+
+    ## 환자 상태 종합 평가 및 진단
+
+    ### 진단명 : 최종적인 진단명을 명확히 기재(Diagnosis, DX)
+        * 종합적인 증상 평가 : 환자의 주관적인 증상(Subjective)과 객관적인 진료 소견(Objective)을 종합하여 분석
+        * 의학적 평가 : 현재 증상의 원인을 평가하고 가능한 감별 진단(Differential Diagnosis, DDx)을 고려     
+    The output should include the context in which each intent was expressed.(target language: korean)    
+
+# soap_plan_task:
+#   agent: medical_intent_extractor
+#   description: >
+#     Analyze the generated doctor-patient conversation and extract key medical intents.
+#     Formulate a comprehensive treatment and management plan based on the patient's diagnosis (DX).
+#     Specify the required medical interventions, including procedures, medications, and ongoing management strategies.
+#     Identify and schedule any additional diagnostic tests needed for further evaluation.
+#     Clearly outline treatment options with corresponding timelines and procedures.
+#     Provide details on medication prescriptions, including dosage, administration, and any necessary precautions.
+#     Differentiate between insured (covered) and uninsured (non-covered) treatments to ensure precise financial planning and patient awareness.
+#     Establish a structured follow-up plan, including revisit schedules and monitoring strategies.
+#     Include patient education on post-treatment care, preventive measures, and expected recovery progress.
+#     If No data in the conversation, you can just pass blank the section.
+     
+#      **Ensure that multiple keywords under the same category are combined into a single row, separated by commas (`,`).**
+#     The output **must** be formatted in a structured Markdown table as follows:
+    
+#     ## 의료 처방 및 후속 치료 계획
+
+#     | 항목 | 설명 |
+#     |------|--------|    
+#     | 치료 및 관리 계획 | 예: 환자의 진단(DX)에 따른 전반적인 치료 및 관리 계획을 수립 |
+#     | 추가 검사 필요성 | 예: 증상을 정밀하게 평가하기 위해 필요한 추가 검사(X-ray, CT, 혈액 검사 등) |
+#     | 치료 옵션 및 일정 | 예: 적용 가능한 치료 방법(비보험·보험 진료 포함) 및 예상 일정 |
+#     | 약물 처방 및 주의사항 | 예: 환자의 상태에 맞는 약물 처방(용량, 복용법) 및 복용 시 주의사항 |
+#     | 보험 적용 여부 | 예: 보험 적용이 가능한 진료와 비보험 진료를 명확히 구분 및 기록 |
+#     | 추후 방문 계획 | 예: 치료 경과 확인을 위한 예약 일정 및 지속적인 모니터링 계획 |
+#     | 환자 교육 및 안내 | 예: 환자가 이해해야 할 치료 과정, 자가 관리 방법, 예방 조치 |
+
+#   expected_output: >
+#     The output should follow this format:
+
+#     ## 의료 처방 및 후속 치료 계획
+
+#     | 항목 | 설명 |
+#     |------|--------|    
+#     | 치료 및 관리 계획 | 예: 환자의 진단(DX)에 따른 전반적인 치료 및 관리 계획을 수립 |
+#     | 추가 검사 필요성 | 예: 증상을 정밀하게 평가하기 위해 필요한 추가 검사(X-ray, CT, 혈액 검사 등) |
+#     | 치료 옵션 및 일정 | 예: 적용 가능한 치료 방법(비보험·보험 진료 포함) 및 예상 일정 |
+#     | 약물 처방 및 주의사항 | 예: 환자의 상태에 맞는 약물 처방(용량, 복용법) 및 복용 시 주의사항 |
+#     | 보험 적용 여부 | 예: 보험 적용이 가능한 진료와 비보험 진료를 명확히 구분 및 기록 |
+#     | 추후 방문 계획 | 예: 치료 경과 확인을 위한 예약 일정 및 지속적인 모니터링 계획 |
+#     | 환자 교육 및 안내 | 예: 환자가 이해해야 할 치료 과정, 자가 관리 방법, 예방 조치 |
+#     The output should include the context in which each intent was expressed.(target language: korean)    
+
+# soap_plan_task:
+#   agent: medical_intent_extractor
+#   description: >
+#     Analyze the generated doctor-patient conversation and extract key medical intents.
+#     Formulate a comprehensive treatment and management plan based on the patient's diagnosis (DX).
+#     Specify the required medical interventions, including procedures, medications, and ongoing management strategies.
+#     Identify and schedule any additional diagnostic tests needed for further evaluation.
+#     Clearly outline treatment options with corresponding timelines and procedures.
+#     Provide details on medication prescriptions, including dosage, administration, and any necessary precautions.
+#     Differentiate between insured (covered) and uninsured (non-covered) treatments to ensure precise financial planning and patient awareness.
+#     Establish a structured follow-up plan, including revisit schedules and monitoring strategies.
+#     Include patient education on post-treatment care, preventive measures, and expected recovery progress.
+#     If No data in the conversation, you can just pass blank the section.
+     
+#      **Ensure that multiple keywords under the same category are combined into a single row, separated by commas (`,`).**
+#     The output **must** be formatted as an XML document as follows:
+    
+#     <의료처방및후속치료계획>
+#         <치료및관리계획>            
+#             환자의 진단(DX)에 따른 전반적인 치료 및 관리 계획을 수립
+#         </치료및관리계획>
+#         <추가검사필요성>           
+#             증상을 정밀하게 평가하기 위해 필요한 추가 검사(X-ray, CT, 혈액 검사 등)
+#         </추가검사필요성>
+#         <치료옵션및일정>
+#           적용 가능한 치료 방법(비보험·보험 진료 포함) 및 예상 일정
+#         </치료옵션및일정>
+#         <약물처방및주의사항>            
+#             환자의 상태에 맞는 약물 처방(용량, 복용법) 및 복용 시 주의사항
+#         </약물처방및주의사항>
+#         <보험적용여부>    
+#             보험 적용이 가능한 진료와 비보험 진료를 명확히 구분 및 기록
+#         </보험적용여부>
+#         <추후방문계획>
+#             치료 경과 확인을 위한 예약 일정 및 지속적인 모니터링 계획
+#         </추후방문계획>
+#         <환자교육및안내>  
+#             환자가 이해해야 할 치료 과정, 자가 관리 방법, 예방 조치
+#         </환자교육및안내>
+#     </의료처방및후속치료계획>
+
+
+#   expected_output: >
+#     The output should follow this format:
+
+#     <의료처방및후속치료계획>
+#         <치료및관리계획>            
+#             환자의 진단(DX)에 따른 전반적인 치료 및 관리 계획을 수립
+#         </치료및관리계획>
+#         <추가검사필요성>           
+#             증상을 정밀하게 평가하기 위해 필요한 추가 검사(X-ray, CT, 혈액 검사 등)
+#         </추가검사필요성>
+#         <치료옵션및일정>
+#           적용 가능한 치료 방법(비보험·보험 진료 포함) 및 예상 일정
+#         </치료옵션및일정>
+#         <약물처방및주의사항>            
+#             환자의 상태에 맞는 약물 처방(용량, 복용법) 및 복용 시 주의사항
+#         </약물처방및주의사항>
+#         <보험적용여부>    
+#             보험 적용이 가능한 진료와 비보험 진료를 명확히 구분 및 기록
+#         </보험적용여부>
+#         <추후방문계획>
+#             치료 경과 확인을 위한 예약 일정 및 지속적인 모니터링 계획
+#         </추후방문계획>
+#         <환자교육및안내>  
+#             환자가 이해해야 할 치료 과정, 자가 관리 방법, 예방 조치
+#         </환자교육및안내>
+#     </의료처방및후속치료계획>
+
+#     The output should include the context in which each intent was expressed.(target language: korean)  
+
+soap_plan_task:
+  agent: medical_intent_extractor
+  description: >
+    Analyze the generated doctor-patient conversation and extract key medical intents.
+    Formulate a comprehensive treatment and management plan based on the patient's diagnosis (DX).
+    Specify the required medical interventions, including procedures, medications, and ongoing management strategies.
+    Identify and schedule any additional diagnostic tests needed for further evaluation.
+    Clearly outline treatment options with corresponding timelines and procedures.
+    Provide details on medication prescriptions, including dosage, administration, and any necessary precautions.
+    Differentiate between insured (covered) and uninsured (non-covered) treatments to ensure precise financial planning and patient awareness.
+    Establish a structured follow-up plan, including revisit schedules and monitoring strategies.
+    Include patient education on post-treatment care, preventive measures, and expected recovery progress.
+    If No data in the conversation, you can just pass blank the section.
+     
+     **Ensure that multiple keywords under the same category are combined into a single row, separated by commas (`,`).**
+    The output **must** be formatted in a structured Markdown as follows:
+    
+    ## 의료 처방 및 후속 치료 계획
+
+    - 치료 및 관리 계획 : 환자의 진단(DX)에 따른 전반적인 치료 및 관리 계획을 수립
+    - 추가 검사 필요성 : 증상을 정밀하게 평가하기 위해 필요한 추가 검사(X-ray, CT, 혈액 검사 등)
+    - 치료 옵션 및 일정 : 적용 가능한 치료 방법(비보험·보험 진료 포함) 및 예상 일정
+    - 약물 처방 및 주의사항 : 환자의 상태에 맞는 약물 처방(용량, 복용법) 및 복용 시 주의사항
+    - 보험 적용 여부 : 보험 적용이 가능한 진료와 비보험 진료를 명확히 구분 및 기록
+    - 추후 방문 계획 : 치료 경과 확인을 위한 예약 일정 및 지속적인 모니터링 계획
+    - 환자 교육 및 안내 : 환자가 이해해야 할 치료 과정, 자가 관리 방법, 예방 조치
+
+  expected_output: >
+    The output should follow this format:
+
+    ## 의료 처방 및 후속 치료 계획
+
+    - 치료 및 관리 계획 : 환자의 진단(DX)에 따른 전반적인 치료 및 관리 계획을 수립
+    - 추가 검사 필요성 : 증상을 정밀하게 평가하기 위해 필요한 추가 검사(X-ray, CT, 혈액 검사 등)
+    - 치료 옵션 및 일정 : 적용 가능한 치료 방법(비보험·보험 진료 포함) 및 예상 일정
+    - 약물 처방 및 주의사항 : 환자의 상태에 맞는 약물 처방(용량, 복용법) 및 복용 시 주의사항
+    - 보험 적용 여부 : 보험 적용이 가능한 진료와 비보험 진료를 명확히 구분 및 기록
+    - 추후 방문 계획 : 치료 경과 확인을 위한 예약 일정 및 지속적인 모니터링 계획
+    - 환자 교육 및 안내 : 환자가 이해해야 할 치료 과정, 자가 관리 방법, 예방 조치
+    The output should include the context in which each intent was expressed.(target language: korean)    
+
+
+
+
+
+# soap_report_task:
+#   agent: medical_intent_extractor
+#   description: >
+#     This task compiles the results of soap_subjective_task, soap_objective_task, soap_assessment_task, and soap_plan_task to generate a final SOAP report.
+#     It integrates the patient's subjective symptoms (Subjective), objective clinical findings (Objective), medical assessment (Assessment), and treatment and management plan (Plan) into a structured document.
+    
+#     **Ensure that multiple keywords under the same category are combined into a single row, separated by commas (`,`).**
+#     The output **must** be formatted in a structured Markdown table as follows:
+
+#     ## 종합 진료 보고서
+
+#     | 항목 | 설명 |
+#     |------|--------|
+#     | 진단명 | 예: 최종적인 진단명(DX) |    
+#     | 주요 증상 | 예: 환자가 직접 보고한 통증, 불편함, 이상 증상 (예: 치아 통증, 시림, 출혈 등) |
+#     | 증상 발생 시기 및 기간 | 예: 증상의 시작 시점과 지속 시간 |
+#     | 통증 강도 | 예: 환자가 느끼는 불편함 혹은 통증의 강도 |
+#     | 병력 | 예: 환자의 과거 병력 및 관련 치료 이력 |
+#     | 임상 소견 | 예: 의사가 직접 관찰한 객관적인 진료 소견 |
+#     | 진단 검사 결과 | 예: 영상 검사(X-ray, CT), 혈액 검사 등 임상 검사 결과 |
+#     | 구강 내 진찰 소견 | 예: 충치, 염증, 부종, 출혈 등 구강 내 상태 |
+#     | 생체 징후 | 예: 혈압, 체온, 맥박 등 환자의 건강 상태 수치 |
+#     | 객관적 신체 징후 | 예: 육안으로 확인 가능한 신체적 증상 |
+#     | 종합적인 증상 평가 | 예: 환자의 주관적 증상(Subjective)과 객관적 소견(Objective)을 종합한 평가 |
+#     | 의학적 평가 | 예: 현재 증상의 원인 분석 및 감별 진단(DDx) 고려 |
+#     | 치료 및 관리 계획 | 예: 환자의 진단(DX)에 따른 전반적인 치료 및 관리 계획 |
+#     | 추가 검사 필요성 | 예: 필요한 추가 검사(X-ray, CT, 혈액 검사 등) |
+#     | 치료 옵션 및 일정 | 예: 적용 가능한 치료 방법(비보험·보험 진료 포함) 및 일정 |
+#     | 약물 처방 및 주의사항 | 예: 환자의 상태에 맞는 약물 처방(용량, 복용법) 및 주의사항 |
+#     | 보험 적용 여부 | 예: 보험 적용 가능한 진료와 비보험 진료 구분 |
+#     | 추후 방문 계획 | 예: 치료 경과 확인을 위한 예약 일정 및 지속적인 모니터링 계획 |
+#     | 환자 교육 및 안내 | 예: 환자가 이해해야 할 치료 과정, 자가 관리 방법, 예방 조치 |
+
+#   expected_output: >
+#     The output should follow this format:
+    
+#     ## 종합 진료 보고서  
+
+#     | 항목 | 설명 |
+#     |------|--------|
+#     | 진단명 | 예: 최종적인 진단명(DX) |    
+#     | 주요 증상 | 예: 환자가 직접 보고한 통증, 불편함, 이상 증상 (예: 치아 통증, 시림, 출혈 등) |
+#     | 증상 발생 시기 및 기간 | 예: 증상의 시작 시점과 지속 시간 |
+#     | 통증 강도 | 예: 환자가 느끼는 불편함 혹은 통증의 강도 |
+#     | 병력 | 예: 환자의 과거 병력 및 관련 치료 이력 |
+#     | 임상 소견 | 예: 의사가 직접 관찰한 객관적인 진료 소견 |
+#     | 진단 검사 결과 | 예: 영상 검사(X-ray, CT), 혈액 검사 등 임상 검사 결과 |
+#     | 구강 내 진찰 소견 | 예: 충치, 염증, 부종, 출혈 등 구강 내 상태 |
+#     | 생체 징후 | 예: 혈압, 체온, 맥박 등 환자의 건강 상태 수치 |
+#     | 객관적 신체 징후 | 예: 육안으로 확인 가능한 신체적 증상 |
+#     | 종합적인 증상 평가 | 예: 환자의 주관적 증상(Subjective)과 객관적 소견(Objective)을 종합한 평가 |
+#     | 의학적 평가 | 예: 현재 증상의 원인 분석 및 감별 진단(DDx) 고려 |
+#     | 치료 및 관리 계획 | 예: 환자의 진단(DX)에 따른 전반적인 치료 및 관리 계획 |
+#     | 추가 검사 필요성 | 예: 필요한 추가 검사(X-ray, CT, 혈액 검사 등) |
+#     | 치료 옵션 및 일정 | 예: 적용 가능한 치료 방법(비보험·보험 진료 포함) 및 일정 |
+#     | 약물 처방 및 주의사항 | 예: 환자의 상태에 맞는 약물 처방(용량, 복용법) 및 주의사항 |
+#     | 보험 적용 여부 | 예: 보험 적용 가능한 진료와 비보험 진료 구분 |
+#     | 추후 방문 계획 | 예: 치료 경과 확인을 위한 예약 일정 및 지속적인 모니터링 계획 |
+#     | 환자 교육 및 안내 | 예: 환자가 이해해야 할 치료 과정, 자가 관리 방법, 예방 조치 |
+#     The output should include the context in which each intent was expressed.(target language: korean)    
+    
+# soap_report_task:
+#   agent: medical_intent_extractor
+#   description: >
+#     This task compiles the results of soap_subjective_task, soap_objective_task, soap_assessment_task, and soap_plan_task to generate a final SOAP report.
+#     It integrates the patient's subjective symptoms (Subjective), objective clinical findings (Objective), medical assessment (Assessment), and treatment and management plan (Plan) into a structured document.
+    
+#     **Ensure that multiple keywords under the same category are combined into a single row, separated by commas (`,`).**
+#     The output **must** be formatted as an XML document as follows:
+
+#     <종합진료보고서>
+#         <진단명>
+#             최종적인 진단명(DX)
+#         </진단명>
+#         <주요증상>
+#             환자가 직접 보고한 통증, 불편함, 이상 증상 (예: 치아 통증, 시림, 출혈 등)
+#         </주요증상>
+#         <증상발생시기및기간>
+#            증상의 시작 시점과 지속 시간
+#         </증상발생시기및기간>
+#         <통증강도>
+#             환자가 느끼는 불편함 혹은 통증의 강도
+#         </통증강도>
+#         <병력>
+#             환자의 과거 병력 및 관련 치료 이력
+#         </병력>
+#         <임상소견>
+#             의사가 직접 관찰한 객관적인 진료 소견
+#         </임상소견>
+#         <진단검사결과>
+#             영상 검사(X-ray, CT), 혈액 검사 등 임상 검사 결과
+#         </진단검사결과>
+#         <구강내진찰소견>
+#             충치, 염증, 부종, 출혈 등 구강 내 상태
+#         </구강내진찰소견>
+#         <생체징후>
+#             혈압, 체온, 맥박 등 환자의 건강 상태 수치
+#         <객관적신체징후>
+#             육안으로 확인 가능한 신체적 증상
+#         </객관적신체징후>
+#         <종합적인증상평가>
+#            환자의 주관적 증상(Subjective)과 객관적 소견(Objective)을 종합한 평가
+#         </종합적인증상평가>
+#         <의학적평가>
+#             현재 증상의 원인 분석 및 감별 진단(DDx) 고려
+#         </의학적평가>
+#         <치료및관리계획>
+#             환자의 진단(DX)에 따른 전반적인 치료 및 관리 계획
+#         </치료및관리계획>
+#         <추가검사필요성>
+#            필요한 추가 검사(X-ray, CT, 혈액 검사 등)
+#         </추가검사필요성>
+#         <치료옵션및일정>
+#             적용 가능한 치료 방법(비보험·보험 진료 포함) 및 일정
+#         </치료옵션및일정>
+#         <약물처방및주의사항>
+#             환자의 상태에 맞는 약물 처방(용량, 복용법) 및 주의사항
+#         </약물처방및주의사항>
+#         <보험적용여부>
+#             보험 적용 가능한 진료와 비보험 진료 구분
+#         </보험적용여부>
+#         <추후방문계획>
+#             치료 경과 확인을 위한 예약 일정 및 지속적인 모니터링 계획
+#         </추후방문계획>
+#         <환자교육및안내>
+#            환자가 이해해야 할 치료 과정, 자가 관리 방법, 예방 조치
+#         </환자교육및안내>
+#     </종합진료보고서>
+
+
+#   expected_output: >
+#     The output should follow this format:
+    
+#     <종합진료보고서>
+#         <진단명>
+#             최종적인 진단명(DX)
+#         </진단명>
+#         <주요증상>
+#             환자가 직접 보고한 통증, 불편함, 이상 증상 (예: 치아 통증, 시림, 출혈 등)
+#         </주요증상>
+#         <증상발생시기및기간>
+#            증상의 시작 시점과 지속 시간
+#         </증상발생시기및기간>
+#         <통증강도>
+#             환자가 느끼는 불편함 혹은 통증의 강도
+#         </통증강도>
+#         <병력>
+#             환자의 과거 병력 및 관련 치료 이력
+#         </병력>
+#         <임상소견>
+#             의사가 직접 관찰한 객관적인 진료 소견
+#         </임상소견>
+#         <진단검사결과>
+#             영상 검사(X-ray, CT), 혈액 검사 등 임상 검사 결과
+#         </진단검사결과>
+#         <구강내진찰소견>
+#             충치, 염증, 부종, 출혈 등 구강 내 상태
+#         </구강내진찰소견>
+#         <생체징후>
+#             혈압, 체온, 맥박 등 환자의 건강 상태 수치
+#         <객관적신체징후>
+#             육안으로 확인 가능한 신체적 증상
+#         </객관적신체징후>
+#         <종합적인증상평가>
+#            환자의 주관적 증상(Subjective)과 객관적 소견(Objective)을 종합한 평가
+#         </종합적인증상평가>
+#         <의학적평가>
+#             현재 증상의 원인 분석 및 감별 진단(DDx) 고려
+#         </의학적평가>
+#         <치료및관리계획>
+#             환자의 진단(DX)에 따른 전반적인 치료 및 관리 계획
+#         </치료및관리계획>
+#         <추가검사필요성>
+#            필요한 추가 검사(X-ray, CT, 혈액 검사 등)
+#         </추가검사필요성>
+#         <치료옵션및일정>
+#             적용 가능한 치료 방법(비보험·보험 진료 포함) 및 일정
+#         </치료옵션및일정>
+#         <약물처방및주의사항>
+#             환자의 상태에 맞는 약물 처방(용량, 복용법) 및 주의사항
+#         </약물처방및주의사항>
+#         <보험적용여부>
+#             보험 적용 가능한 진료와 비보험 진료 구분
+#         </보험적용여부>
+#         <추후방문계획>
+#             치료 경과 확인을 위한 예약 일정 및 지속적인 모니터링 계획
+#         </추후방문계획>
+#         <환자교육및안내>
+#            환자가 이해해야 할 치료 과정, 자가 관리 방법, 예방 조치
+#         </환자교육및안내>
+#     </종합진료보고서>
+
+#     The output should include the context in which each intent was expressed.(target language: korean)    
+
+
+soap_report_task:
+  agent: medical_intent_extractor
+  description: >
+    This task compiles the results of soap_subjective_task, soap_objective_task, soap_assessment_task, and soap_plan_task to generate a final SOAP report.
+    It integrates the patient's subjective symptoms (Subjective), objective clinical findings (Objective), medical assessment (Assessment), and treatment and management plan (Plan) into a structured document.
+    
+    **Ensure that multiple keywords under the same category are combined into a single row, separated by commas (`,`).**
+    The output **must** be formatted in a structured Markdown as follows:
+
+    ## 종합 진료 보고서
+
+    ### 진단명: 최종적인 진단명(DX)    
+        * 주요 증상: 환자가 직접 보고한 통증, 불편함, 이상 증상 (예: 치아 통증, 시림, 출혈 등) 
+        * 증상 발생 시기 및 기간: 증상의 시작 시점과 지속 시간 
+        * 통증 강도 : 환자가 느끼는 불편함 혹은 통증의 강도 
+        * 병력: 환자의 과거 병력 및 관련 치료 이력 
+        * 임상 소견: 의사가 직접 관찰한 객관적인 진료 소견 
+    ### 진단 검사 결과: 영상 검사(X-ray, CT), 혈액 검사 등 임상 검사 결과 
+        * 구강 내 진찰 소견: 충치, 염증, 부종, 출혈 등 구강 내 상태
+        * 생체 징후: 혈압, 체온, 맥박 등 환자의 건강 상태 수치 
+        * 객관적 신체 징후: 육안으로 확인 가능한 신체적 증상 
+    ### 종합적인 증상 평가: 환자의 주관적 증상(Subjective)과 객관적 소견(Objective)을 종합한 평가
+        * 의학적 평가: 현재 증상의 원인 분석 및 감별 진단(DDx) 고려 
+        * 치료 및 관리 계획: 환자의 진단(DX)에 따른 전반적인 치료 및 관리 계획 
+        * 추가 검사 필요성: 필요한 추가 검사(X-ray, CT, 혈액 검사 등)
+    ### 치료 옵션 및 일정: 적용 가능한 치료 방법(비보험·보험 진료 포함) 및 일정 
+        * 약물 처방 및 주의사항: 환자의 상태에 맞는 약물 처방(용량, 복용법) 및 주의사항 
+        * 보험 적용 여부: 보험 적용 가능한 진료와 비보험 진료 구분 
+        * 추후 방문 계획: 치료 경과 확인을 위한 예약 일정 및 지속적인 모니터링 계획 
+        * 환자 교육 및 안내: 환자가 이해해야 할 치료 과정, 자가 관리 방법, 예방 조치 
+
+  expected_output: >
+    The output should follow this format:
+    
+    ## 종합 진료 보고서
+
+    ### 진단명: 최종적인 진단명(DX)    
+        * 주요 증상: 증상에 대한 환자가 직접 보고한 통증, 불편함, 이상 증상 (예: 치아 통증, 시림, 출혈 등) 
+        * 증상 발생 시기 및 기간: 증상의 시작 시점과 지속 시간 
+        * 통증 강도 : 환자가 느끼는 불편함 혹은 통증의 강도 
+        * 병력: 환자의 과거 병력 및 관련 치료 이력 
+        * 임상 소견: 의사가 직접 관찰한 객관적인 진료 소견 
+    ### 진단 검사 결과: 영상 검사(X-ray, CT), 혈액 검사 등 임상 검사 결과 
+        * 구강 내 진찰 소견: 충치, 염증, 부종, 출혈 등 구강 내 상태
+        * 생체 징후: 혈압, 체온, 맥박 등 환자의 건강 상태 수치 
+        * 객관적 신체 징후: 육안으로 확인 가능한 신체적 증상 
+    ### 종합적인 증상 평가: 환자의 주관적 증상(Subjective)과 객관적 소견(Objective)을 종합한 평가
+        * 의학적 평가: 현재 증상의 원인 분석 및 감별 진단(DDx) 고려 
+        * 치료 및 관리 계획: 환자의 진단(DX)에 따른 전반적인 치료 및 관리 계획 
+        * 추가 검사 필요성: 필요한 추가 검사(X-ray, CT, 혈액 검사 등)
+    ### 치료 옵션 및 일정: 적용 가능한 치료 방법(비보험·보험 진료 포함) 및 일정 
+        * 약물 처방 및 주의사항: 환자의 상태에 맞는 약물 처방(용량, 복용법) 및 주의사항 
+        * 보험 적용 여부: 보험 적용 가능한 진료와 비보험 진료 구분 
+        * 추후 방문 계획: 치료 경과 확인을 위한 예약 일정 및 지속적인 모니터링 계획 
+        * 환자 교육 및 안내: 환자가 이해해야 할 치료 과정, 자가 관리 방법, 예방 조치 
+    The output should include the context in which each intent was expressed.(target language: korean)    

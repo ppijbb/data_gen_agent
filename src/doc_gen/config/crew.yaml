@@ -1,0 +1,13 @@
+llm:
+  provider: google
+  model: gemini-1.5-pro-002
+  #api_key: ${GEMINI_API_KEY}  # Google Cloud API 키 사용
+  temperature: 0.7
+  max_tokens: 2048
+
+agents:
+  - file: agents.yaml  # 기존의 agents.yaml 사용
+tasks:
+  - file: tasks.yaml    # 기존의 tasks.yaml 사용
+process: sequential  # 또는 hierarchical 가능
+verbose: true
