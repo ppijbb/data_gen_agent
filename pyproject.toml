@@ -54,12 +54,15 @@ name = "foo"
 url = "https://pypi.example.org/simple/"
 priority = "supplemental"
 
+
 [[tool.poetry.source]]
 name = "torch"
 url = "https://download.pytorch.org/whl/cu121"
 priority = "explicit"
 
+
 [[tool.poetry.source]]
 name = "flashinfer"
 url = "https://flashinfer.ai/whl/cu121/torch2.4/"
 priority = "explicit"
+
