@@ -28,14 +28,15 @@ import google.generativeai as genai
 from langchain.agents import Tool
 from src.doc_gen.tools.custom_tool import (
     MedicalDocumentTemplateTool, MedicalDialogueSampleTool,
-    final_parser, DuckDuckGoSearchRun,ArxivTool, CrewQuery) #PubmedTool
+    final_parser, DuckDuckGoSearchRun, ArxivTool, CrewQuery) #PubmedTool
 
 
-print(os.getenv("MODEL"))
-print(os.getenv("api_key"))
+model = os.getenv("MODEL")
+api_key = os.getenv("api_key")
+creds = os.getenv("GOOGLE_APPLICATION_CREDENTIALS")
 
 gemini_llm = LLM(
-    model=os.getenv("MODEL"),
+    model=model,
     #api_key=os.getenv("GEMINI_API_KEY"),
     temperature=0.7,
     max_tokens=2048
