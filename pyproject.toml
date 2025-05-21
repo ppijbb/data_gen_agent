@@ -38,6 +38,25 @@ dependencies = [
     "google-cloud-aiplatform (>=1.93.1,<2.0.0)",
 ]
 
+[project.optional-dependencies]
+dev = ["pytest", "black", "ruff"]
+
+[tool.uv.sources]
+torch = { index = "pytorch" }
+torchvision = { index = "pytorch" }
+torchaudio = { index = "pytorch" }
+flashinfer = { index = "flashinfer" }
+
+
+[[tool.uv.index]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cu124"
+
+
+[[tool.uv.index]]
+name = "flashinfer"
+url = "https://flashinfer.ai/whl/cu124/torch2.4/"
+
 
 [tool.poetry.dependencies]
 torch = { source = "torch" }

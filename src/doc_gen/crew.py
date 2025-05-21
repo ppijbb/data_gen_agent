@@ -39,7 +39,8 @@ gemini_llm = LLM(
     model=model,
     #api_key=os.getenv("GEMINI_API_KEY"),
     temperature=0.7,
-    max_tokens=2048
+    max_tokens=2048,
+    credentials=creds
 )
 
 # PubMed 검색 도구 설정
