@@ -5,7 +5,8 @@ description = "doc_gen using crewAI"
 authors = [
     { name = "", email = "ppijbb@naver.com" },
 ]
-requires-python = ">=3.10, <3.13"
+include-system-site-packages = true
+requires-python = ">=3.12.4, <3.13"
 dependencies = [
     "crewai[tools]>=0.67.1",
     "annotated-types[]>=0.7.0",
@@ -39,10 +40,10 @@ dependencies = [
 
 
 [tool.poetry.dependencies]
-torch = { version = "*", source = "torch" }
-torchvision = { version = "*", source = "torch" }
-torchaudio = { version = "*", source = "torch" }
-flashinfer = { version = "*", source = "flashinfer" }
+torch = { source = "torch" }
+torchvision = { source = "torch" }
+torchaudio = { source = "torch" }
+flashinfer = { source = "flashinfer" }
 transformers = { git = "https://github.com/huggingface/transformers.git" }
 
 
