@@ -1,23 +1,4 @@
-# from crewai import agent, crew, task
 
-# from crewai.agent import Agent
-# from crewai.crew import Crew
-# from crewai.process import Process
-# from crewai.task import Task
-
-#from crewai.project import CrewBase, agent, crew, task
-# from langchain_community.tools import PubmedQueryRun
-# from langchain.agents import Tool
-# from crewagent.tools.custom_tool import (MedicalDocumentTemplateTool, MedicalDialogueSampleTool, 
-#                                            final_parser,google_search, PubmedTool, ArxivTool, CrewQuery)
-
-#from tools.custom_tool import (MedicalDocumentTemplateTool, MedicalDialogueSampleTool, 
-                                           #final_parser, google_search, PubmedTool, ArxivTool, CrewQuery)
-
-#from crewai.tools import (DirectoryReadTool, FileReadTool,SerperDevTool,WebsiteSearchTool)
-
-
-#from crewai import Agent, Crew, Process, Task, agent, crew, task
 import os
 import json
 from datetime import datetime
@@ -25,12 +6,19 @@ from crewai import Agent, Crew, Process, Task, LLM
 from crewai.project import CrewBase, agent, crew, task
 import vertexai
 
-
-#from langchain_community.tools import PubmedQueryRun
 from langchain.agents import Tool
+from mcp import StdioServerParameters
+from crewai_tools import MCPServerAdapter
 from .tools.custom_tool import (
     MedicalDocumentTemplateTool, MedicalDialogueSampleTool,
     final_parser, DuckDuckGoSearchRun, ArxivTool, CrewQuery) #PubmedTool
+
+
+serverparams = StdioServerParameters(
+    command="uvx",
+    args=["--quiet", "pubmedmcp@0.1.3"],
+    env={"UV_PYTHON": "3.12", **os.environ},
+)
 
 
 # Vertex AI 설정
@@ -67,14 +55,15 @@ class Crewagent():
 	
 	@agent
 	def domain_searcher(self) -> Agent:
-		return Agent(
-			config=self.agents_config['Domain_Searcher'],
-			tools=[DuckDuckGoSearchRun()],
-			step_callback=final_parser,
-			verbose=True,
-			max_iter=1,
-			llm=llm,
-		)
+		with MCPServerAdapter(serverparams) as tools:
+			return Agent(
+				config=self.agents_config['Domain_Searcher'],
+				tools=[DuckDuckGoSearchRun()] + tools,
+				step_callback=final_parser,
+				verbose=True,
+				max_iter=1,
+				llm=llm,
+			)
 
 	@agent
 	def conversation_generator(self) -> Agent:

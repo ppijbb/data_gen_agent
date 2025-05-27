@@ -5,7 +5,8 @@ import sys
 import datetime
 import time
 import random
-
+import crewai.tools
+from crewai.tools.structured_tool import CrewStructuredTool
 from .crew import Crewagent  
 
 #warnings.filterwarnings("ignore", category=SyntaxWarning, module="pysbd")
@@ -59,7 +60,7 @@ def run():
         "patient_name": "사용자1"
     }
 
-    for _ in range(30):  
+    for _ in range(2):  
         log_execution_time(
             Crewagent().crew().kickoff(inputs=inputs)
         )
