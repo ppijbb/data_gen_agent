@@ -1,12 +1,11 @@
 #!/usr/bin/env python
 import sys
-import warnings
 
 import datetime
 import time
 import random
 
-from src.doc_gen.crew import Crewagent  
+from .crew import Crewagent  
 
 #warnings.filterwarnings("ignore", category=SyntaxWarning, module="pysbd")
 

@@ -15,7 +15,7 @@ from langchain_community.tools import (WikipediaQueryRun, #PubmedQueryRun,
 from pydantic import BaseModel, Field, field_validator
 from langchain_community.tools.arxiv.tool import ArxivQueryRun
 from langchain_community.tools import DuckDuckGoSearchRun, SearxSearchRun
-from src.doc_gen.tools.tool_data import DIALOGUE_SAMPLES
+from .tool_data import DIALOGUE_SAMPLES
 
 
 # class MyCustomToolInput(BaseModel):

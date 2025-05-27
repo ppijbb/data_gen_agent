@@ -19,28 +19,32 @@
 
 #from crewai import Agent, Crew, Process, Task, agent, crew, task
 import os
+import json
 from datetime import datetime
 from crewai import Agent, Crew, Process, Task, LLM
 from crewai.project import CrewBase, agent, crew, task
-import google.generativeai as genai
+import vertexai
+
 
 #from langchain_community.tools import PubmedQueryRun
 from langchain.agents import Tool
-from src.doc_gen.tools.custom_tool import (
+from .tools.custom_tool import (
     MedicalDocumentTemplateTool, MedicalDialogueSampleTool,
     final_parser, DuckDuckGoSearchRun, ArxivTool, CrewQuery) #PubmedTool
 
 
-model = os.getenv("MODEL")
-api_key = os.getenv("api_key")
+# Vertex AI 설정
+project_id = os.getenv("GOOGLE_CLOUD_PROJECT")
+location = os.getenv("GOOGLE_CLOUD_LOCATION", "us-central1")
+model = os.getenv("MODEL", "google/gemini-2.0-flash-001")
 creds = os.getenv("GOOGLE_APPLICATION_CREDENTIALS")
+# Vertex AI 초기화
+vertexai.init(project=project_id, location=location)
 
-gemini_llm = LLM(
+llm = LLM(
     model=model,
-    #api_key=os.getenv("GEMINI_API_KEY"),
     temperature=0.7,
-    max_tokens=2048,
-    credentials=creds
+    max_tokens=2048
 )
 
 # PubMed 검색 도구 설정
@@ -69,6 +73,7 @@ class Crewagent():
 			step_callback=final_parser,
 			verbose=True,
 			max_iter=1,
+			llm=llm,
 		)
 
 	@agent
@@ -77,7 +82,8 @@ class Crewagent():
 			config=self.agents_config['Conversation_Generator'],
 			verbose=True,
 			max_iter=5,
-			step_callback=final_parser
+			step_callback=final_parser,
+			llm=llm,
 		)		
 
 
@@ -87,7 +93,8 @@ class Crewagent():
 			config=self.agents_config['Medical_Intent_Extractor'],
 			verbose=True,
 			max_iter=5,
-			step_callback=final_parser
+			step_callback=final_parser,
+			llm=llm,
 		)
 
 	# @agent
