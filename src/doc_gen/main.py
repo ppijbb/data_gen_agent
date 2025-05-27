@@ -1,4 +1,5 @@
 #!/usr/bin/env python
+import asyncio
 import sys
 
 import datetime
@@ -46,25 +47,6 @@ def log_execution_time(func):
         return result
     return wrapper
 
-# @log_execution_time
-# def run():
-#     """
-#     Run the crew.
-#     """
-#     inputs = {
-#         "department": random.choice(departments),
-#         "situation": random.choice(situations),
-#         "date": get_today(),
-#         "patient_name": "사용자1"
-#     }
-#     # asyncio.run(
-#     #     DocGenCrew().crew().kickoff_async(
-#     #         inputs=inputs))
-#     while True:
-#         log_execution_time(
-#             Crewagent().crew().kickoff(inputs=inputs)
-#             )
-
 @log_execution_time
 def run():
     """
@@ -81,7 +63,13 @@ def run():
         log_execution_time(
             Crewagent().crew().kickoff(inputs=inputs)
         )
-
+    # asyncio.run(
+    # Crewagent().crew().kickoff_async(
+    #     inputs=inputs))
+    # while True:
+    #     log_execution_time(
+    #         Crewagent().crew().kickoff(inputs=inputs)
+    #         )
 
 @log_execution_time
 def train():
