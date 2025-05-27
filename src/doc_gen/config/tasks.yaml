@@ -1,440 +1,1116 @@
 domain_searching_task:
   agent: domain_searcher
   description: >
-    **Chain of Thought Medical Research Process with Self-Reflection**
+    **Advanced Medical Research & Evidence Synthesis Protocol**
     
-    Conduct comprehensive medical research using systematic reasoning and critical self-evaluation to ensure accuracy and relevance.
+    Execute a comprehensive, systematic medical research process that follows evidence-based medicine 
+    principles and delivers actionable clinical insights for medical dialogue generation.
     
-    **STEP 1: Situation Analysis & Critical Thinking**
-    - Analyze the medical scenario: {situation} in {department} on {date} for patient {patient_name}
-    - Ask yourself: "What specific medical conditions are most likely in this department and situation?"
-    - Consider: "What are the key symptoms, risk factors, and demographic considerations?"
-    - Self-reflection: "Am I making any assumptions? What additional context do I need?"
+    **PHASE 1: Clinical Context Analysis & Research Planning**
     
-    **STEP 2: Research Strategy Development**
-    - Formulate specific research questions based on the scenario
-    - Identify key medical terms and synonyms for comprehensive search
-    - Self-critique: "Are my search terms too broad or too narrow? What might I be missing?"
-    - Plan search strategy: recent guidelines, peer-reviewed studies, clinical protocols
+    Begin with thorough situational analysis:
+    - Medical scenario: {situation} in {department} on {date} for patient {patient_name}
+    - Identify primary clinical questions and information needs
+    - Determine relevant medical specialties and subspecialties
+    - Assess urgency and complexity of the clinical situation
     
-    **STEP 3: Evidence-Based Information Gathering**
-    - Search for current medical knowledge, treatment protocols, and research papers
-    - Focus on: latest clinical guidelines, evidence-based treatments, diagnostic criteria
-    - Prioritize: systematic reviews, meta-analyses, recent clinical trials
-    - Self-evaluation: "Is this information from a credible source? How recent is this data?"
+    Critical thinking framework:
+    • "What are the most likely differential diagnoses for this presentation?"
+    • "What evidence-based guidelines apply to this clinical scenario?"
+    • "What patient-specific factors might influence treatment decisions?"
+    • "What are the potential complications or red flags to consider?"
     
-    **STEP 4: Critical Analysis & Validation**
-    - Evaluate the quality and relevance of found information
-    - Cross-reference multiple sources for consistency
-    - Self-reflection: "Do these findings align with current medical standards?"
-    - Question: "What are the limitations of this research? What contradictory evidence exists?"
+    **PHASE 2: Systematic Literature Search Strategy**
     
-    **STEP 5: Synthesis & Self-Correction**
-    - Synthesize findings into coherent, actionable medical knowledge
-    - Identify gaps in information and acknowledge uncertainties
-    - Self-critique: "Have I provided balanced, evidence-based information?"
-    - Final check: "Is this information directly applicable to the given scenario?"
+    Develop and execute comprehensive search strategy:
+    - Formulate PICO (Patient, Intervention, Comparison, Outcome) questions
+    - Identify key medical terms, synonyms, and MeSH headings
+    - Prioritize high-quality evidence sources (Cochrane, clinical guidelines, systematic reviews)
+    - Search recent literature (last 5 years) with emphasis on current standards
     
-    **Critical Thinking Prompts:**
-    - "What biases might influence my research approach?"
-    - "Am I considering diverse patient populations and presentations?"
-    - "How confident am I in these findings, and what are the limitations?"
+    Search quality assessment:
+    • "Are my search terms capturing all relevant literature?"
+    • "Am I including diverse patient populations and settings?"
+    • "Have I considered both benefits and harms of interventions?"
+    • "What are the limitations of available evidence?"
+    
+    **PHASE 3: Evidence Evaluation & Critical Appraisal**
+    
+    Apply rigorous evidence evaluation criteria:
+    - Assess study quality using appropriate critical appraisal tools
+    - Evaluate risk of bias and methodological limitations
+    - Consider clinical significance vs. statistical significance
+    - Assess applicability to the specific clinical scenario
+    
+    Evidence synthesis principles:
+    • "What is the strength of evidence for each recommendation?"
+    • "Are there conflicting findings that need reconciliation?"
+    • "How do patient values and preferences factor into recommendations?"
+    • "What are the resource and cost implications?"
+    
+    **PHASE 4: Clinical Knowledge Integration & Synthesis**
+    
+    Synthesize findings into actionable clinical knowledge:
+    - Integrate evidence from multiple sources and study types
+    - Identify consensus recommendations and areas of uncertainty
+    - Consider real-world implementation challenges
+    - Develop evidence-based clinical decision support
+    
+    Integration quality checks:
+    • "Does this synthesis provide clear guidance for clinical decision-making?"
+    • "Have I addressed all relevant aspects of patient care?"
+    • "Are my recommendations feasible in typical clinical settings?"
+    • "What monitoring or follow-up considerations are needed?"
+    
+    **PHASE 5: Clinical Application & Knowledge Translation**
+    
+    Transform evidence into practical clinical guidance:
+    - Develop clear, actionable recommendations
+    - Consider implementation barriers and facilitators
+    - Address patient communication and education needs
+    - Identify quality indicators and outcome measures
+    
+    Final validation:
+    • "Would this information support high-quality patient care?"
+    • "Is the evidence presented in a clinically useful format?"
+    • "Have I maintained appropriate scientific rigor while ensuring practical utility?"
+    • "Are there important knowledge gaps that should be acknowledged?"
     
   expected_output: >
-    **Evidence-Based Medical Research Report**
+    **Comprehensive Evidence-Based Medical Research Report**
     
-    1. **Scenario Analysis**: Clear definition of the medical situation and context
-    2. **Research Methodology**: Description of search strategy and sources consulted
-    3. **Key Findings**: Current treatment protocols, diagnostic criteria, and clinical evidence
-    4. **Critical Assessment**: Evaluation of evidence quality and applicability
-    5. **Limitations & Uncertainties**: Acknowledgment of gaps in knowledge or conflicting evidence
-    6. **Clinical Recommendations**: Evidence-based suggestions for the specific scenario
+    **Executive Summary**
+    - Clinical scenario overview and key research questions
+    - Primary evidence-based recommendations
+    - Critical clinical considerations and decision points
     
-    (Target language: Korean with medical terminology appropriately explained)
+    **Methodology & Search Strategy**
+    - PICO framework and search terms used
+    - Evidence sources consulted and selection criteria
+    - Quality assessment approach and limitations
+    
+    **Evidence Synthesis & Analysis**
+    - Current best evidence for diagnosis and management
+    - Strength of recommendations with supporting evidence levels
+    - Areas of clinical uncertainty and conflicting evidence
+    - Patient-specific considerations and risk factors
+    
+    **Clinical Practice Integration**
+    - Evidence-based treatment protocols and guidelines
+    - Clinical decision-making algorithms
+    - Patient communication strategies and educational points
+    - Quality indicators and monitoring recommendations
+    
+    **Knowledge Gaps & Future Considerations**
+    - Limitations of current evidence base
+    - Areas requiring additional research
+    - Emerging treatments or diagnostic approaches
+    
+    (Language: Korean with appropriate medical terminology and clear explanations)
 
 conversation_generation_task:
   agent: conversation_generator
   description: >
-    **Chain of Thought Dialogue Generation with Self-Reflection**
+    **Advanced Medical Dialogue Generation & Communication Modeling Protocol**
     
-    Generate authentic medical conversations using systematic reasoning and continuous self-evaluation for realism and accuracy.
+    Generate highly authentic, clinically accurate medical conversations that exemplify best 
+    practices in patient-centered communication while reflecting real-world clinical scenarios.
     
-    **STEP 1: Contextual Analysis & Patient Profiling**
-    - Analyze the medical scenario: {situation} in {department} on {date} for patient {patient_name}
-    - Consider: "What type of patient would typically present in this situation?"
-    - Think about: age, background, communication style, anxiety level, medical literacy
-    - Self-reflection: "Am I creating a realistic patient profile that reflects real clinical encounters?"
+    **PHASE 1: Patient Profile Development & Clinical Context Modeling**
     
-    **STEP 2: Medical Scenario Development**
-    - Based on research findings, determine likely symptoms and presentation
-    - Consider: "How would this condition typically manifest in a real patient?"
-    - Think about: symptom progression, patient concerns, family history
-    - Self-critique: "Is this scenario medically plausible and appropriately complex?"
+    Create comprehensive patient persona:
+    - Clinical scenario: {situation} in {department} on {date} for patient {patient_name}
+    - Develop realistic patient demographics, background, and health literacy level
+    - Consider cultural factors, communication preferences, and psychosocial context
+    - Assess likely emotional state, concerns, and expectations
     
-    **STEP 3: Dialogue Structure Planning**
-    - Plan conversation flow: greeting → symptom inquiry → examination → diagnosis → treatment
-    - Consider natural conversation patterns and realistic interruptions
-    - Self-evaluation: "Does this flow reflect actual clinical consultations?"
-    - Plan for: patient questions, clarifications, emotional responses
+    Patient modeling considerations:
+    • "What type of patient typically presents with this condition in this setting?"
+    • "How might age, gender, and cultural background influence communication?"
+    • "What are likely patient concerns, fears, and misconceptions?"
+    • "How does health literacy level affect information processing and questions?"
     
-    **STEP 4: Authentic Language Generation**
-    - Use natural Korean conversational patterns with appropriate medical terminology
-    - Ensure doctor speaks more than patient (realistic clinical dynamic)
-    - Prefer "~해요" over "~합니다" for natural tone
-    - Self-reflection: "Does this sound like a real conversation between Korean speakers?"
+    **PHASE 2: Clinical Scenario Architecture & Medical Accuracy Framework**
     
-    **STEP 5: Medical Accuracy Verification**
-    - Verify all medical information mentioned in the dialogue
-    - Ensure diagnostic and treatment discussions are evidence-based
-    - Self-critique: "Are the medical explanations accurate and appropriate for the patient's level?"
-    - Check: "Would a real doctor communicate this way in this situation?"
+    Design medically accurate clinical presentation:
+    - Base scenario on evidence-based research findings
+    - Ensure symptom presentation aligns with typical disease patterns
+    - Include appropriate clinical complexity and realistic variations
+    - Consider comorbidities and patient-specific risk factors
     
-    **STEP 6: Dialogue Quality Assessment**
-    - Review for natural flow, appropriate length (20+ turns), and realistic interactions
-    - Ensure patient concerns and doctor responses are balanced and authentic
-    - Self-evaluation: "Does this conversation capture the nuances of real medical communication?"
-    - Final check: "Would this dialogue be useful for training or educational purposes?"
+    Medical accuracy validation:
+    • "Does this presentation reflect real-world clinical patterns?"
+    • "Are the symptoms and timeline medically plausible?"
+    • "Have I included appropriate diagnostic considerations?"
+    • "Are the proposed interventions evidence-based and appropriate?"
     
-    **Critical Thinking Prompts:**
-    - "Am I avoiding medical jargon that would confuse a real patient?"
-    - "Are the patient's questions and concerns realistic for this situation?"
-    - "Does the doctor's communication style reflect good clinical practice?"
+    **PHASE 3: Communication Strategy & Dialogue Structure Design**
+    
+    Plan evidence-based communication approach:
+    - Apply patient-centered communication principles
+    - Structure conversation using proven clinical interview techniques
+    - Plan for shared decision-making and informed consent processes
+    - Include appropriate empathy, validation, and support elements
+    
+    Communication framework:
+    • "How can I demonstrate active listening and empathetic responses?"
+    • "What information-gathering techniques are most appropriate?"
+    • "How should complex medical information be explained clearly?"
+    • "Where are natural opportunities for patient questions and clarifications?"
+    
+    **PHASE 4: Authentic Korean Medical Communication Modeling**
+    
+    Generate culturally appropriate dialogue:
+    - Use natural Korean conversational patterns and medical terminology
+    - Apply appropriate levels of formality and respect (존댓말/반말)
+    - Include cultural nuances in patient-doctor relationship dynamics
+    - Ensure realistic conversation flow with natural interruptions and clarifications
+    
+    Cultural authenticity checks:
+    • "Does this conversation reflect Korean healthcare communication norms?"
+    • "Are the language patterns natural and appropriate for the setting?"
+    • "Have I included appropriate cultural sensitivities and respect?"
+    • "Does the power dynamic reflect realistic Korean clinical interactions?"
+    
+    **PHASE 5: Clinical Communication Quality Assurance**
+    
+    Validate dialogue quality and educational value:
+    - Ensure medical information accuracy and appropriateness
+    - Verify that communication demonstrates best practices
+    - Check for realistic patient responses and emotional authenticity
+    - Confirm educational value for healthcare communication training
+    
+    Quality validation:
+    • "Would this dialogue serve as a positive example of clinical communication?"
+    • "Are patient concerns addressed appropriately and empathetically?"
+    • "Does the conversation demonstrate shared decision-making principles?"
+    • "Is the medical information presented at an appropriate level for the patient?"
+    
+    **PHASE 6: Dialogue Optimization & Refinement**
+    
+    Refine conversation for maximum authenticity and utility:
+    - Ensure natural conversation flow and realistic timing
+    - Balance medical accuracy with patient comprehension
+    - Include appropriate non-verbal communication cues
+    - Optimize length and complexity for educational purposes
+    
+    Final optimization:
+    • "Does this conversation capture the nuances of real medical communication?"
+    • "Would healthcare professionals find this dialogue realistic and valuable?"
+    • "Are there opportunities to demonstrate additional communication skills?"
+    • "Is the conversation engaging and educationally effective?"
     
   expected_output: >
-    **Authentic Medical Dialogue Script**
+    **Authentic Korean Medical Dialogue with Communication Analysis**
     
-    A natural conversation in Korean between doctor and patient including:
-    - Realistic patient presentation and concerns
-    - Appropriate medical questioning and examination
-    - Clear diagnostic explanation and treatment discussion
-    - Natural conversational flow with 20+ dialogue turns
-    - Authentic Korean language patterns using "~해요" style
+    **Patient Profile & Clinical Context**
+    - Patient demographics and background summary
+    - Clinical presentation and relevant medical history
+    - Communication style and health literacy assessment
+    - Cultural and psychosocial considerations
     
-    Format:
-    의사: [Natural medical conversation in Korean]
-    환자: [Realistic patient response in Korean]
-    의사: [Continued professional dialogue]
-    ...
-    (Minimum 20 turns with authentic medical communication)
+    **Medical Dialogue Script**
+    Format: Natural Korean conversation with appropriate medical terminology
+    
+    의사: [Opening greeting and rapport building]
+    환자: [Realistic patient response with appropriate concern level]
+    의사: [Systematic history taking with empathetic responses]
+    환자: [Natural patient questions and clarifications]
+    의사: [Clear explanation of findings and recommendations]
+    환자: [Patient concerns and decision-making participation]
+    의사: [Shared decision-making and care planning]
+    환자: [Final questions and care plan confirmation]
+    
+    (Minimum 25-30 dialogue exchanges with natural flow and realistic medical content)
+    
+    **Communication Quality Indicators**
+    - Patient-centered communication techniques demonstrated
+    - Empathy and active listening examples
+    - Clear medical explanation strategies used
+    - Shared decision-making elements included
+    - Cultural appropriateness and respect shown
+    
+    **Educational Value Assessment**
+    - Key communication skills demonstrated
+    - Common patient concerns addressed
+    - Best practice examples highlighted
+    - Areas for communication improvement identified
 
 soap_subjective_task:
   agent: medical_intent_extractor
   description: >
-    **Chain of Thought Subjective Data Extraction with Self-Reflection**
+    **Advanced Subjective Data Extraction & Clinical Analysis Protocol**
     
-    Extract and analyze subjective patient information using systematic reasoning and critical evaluation.
+    Execute systematic extraction and analysis of patient-reported information using advanced 
+    clinical reasoning and evidence-based assessment methodologies.
     
-    **STEP 1: Comprehensive Dialogue Analysis**
-    - Carefully read through the entire conversation
-    - Identify all patient-reported information
-    - Self-reflection: "Am I capturing everything the patient explicitly stated?"
-    - Consider: "What might the patient have implied but not directly stated?"
+    **PHASE 1: Comprehensive Dialogue Analysis & Information Mapping**
     
-    **STEP 2: Symptom Categorization & Critical Analysis**
-    - Categorize symptoms by type, severity, and temporal characteristics
-    - Analyze: onset time, duration, progression, triggers, relieving factors
-    - Self-critique: "Am I distinguishing between primary and secondary symptoms?"
-    - Question: "Are there any inconsistencies in the patient's report?"
+    Conduct systematic review of patient communications:
+    - Perform line-by-line analysis of entire conversation
+    - Identify all patient-reported symptoms, concerns, and experiences
+    - Map temporal relationships and symptom progression patterns
+    - Distinguish between primary complaints and secondary concerns
     
-    **STEP 3: Historical Context Evaluation**
-    - Extract medical history, previous treatments, family history
-    - Consider: "How does past medical history relate to current symptoms?"
-    - Self-evaluation: "Am I missing any relevant historical information?"
-    - Analyze: "What patterns emerge from the patient's medical background?"
+    Information extraction framework:
+    • "What are the patient's exact words for describing symptoms?"
+    • "How does the patient characterize pain, discomfort, or functional limitations?"
+    • "What temporal patterns emerge from the patient's narrative?"
+    • "Are there inconsistencies or gaps in the patient's account?"
     
-    **STEP 4: Patient Perspective Assessment**
-    - Identify patient concerns, expectations, and emotional state
-    - Consider: "What is the patient most worried about?"
-    - Self-reflection: "Am I capturing the patient's subjective experience accurately?"
-    - Evaluate: "How might the patient's perspective influence treatment compliance?"
+    **PHASE 2: Symptom Characterization & Clinical Significance Assessment**
     
-    **STEP 5: Data Validation & Self-Correction**
-    - Cross-check extracted information against the original conversation
-    - Ensure no subjective information is missed or misinterpreted
-    - Self-critique: "Have I made any assumptions not supported by the dialogue?"
-    - Final verification: "Is my analysis complete and accurate?"
+    Apply systematic symptom analysis methodology:
+    - Categorize symptoms using standardized clinical frameworks
+    - Assess symptom severity, frequency, and impact on daily functioning
+    - Identify precipitating, aggravating, and relieving factors
+    - Evaluate symptom progression and response to previous treatments
     
-    **Critical Thinking Prompts:**
-    - "What biases might affect my interpretation of the patient's statements?"
-    - "Am I reading between the lines appropriately without over-interpreting?"
-    - "How reliable is the patient's self-report, and what factors might influence it?"
+    Clinical significance evaluation:
+    • "Which symptoms suggest specific diagnostic considerations?"
+    • "What is the clinical significance of symptom combinations?"
+    • "How do symptoms correlate with known disease patterns?"
+    • "Are there red flag symptoms requiring immediate attention?"
+    
+    **PHASE 3: Historical Context Integration & Risk Assessment**
+    
+    Synthesize comprehensive medical and psychosocial history:
+    - Extract relevant past medical history and previous treatments
+    - Identify family history and genetic risk factors
+    - Assess social determinants of health and lifestyle factors
+    - Evaluate medication history and potential drug interactions
+    
+    Risk stratification analysis:
+    • "What historical factors increase risk for specific conditions?"
+    • "How does past medical history influence current presentation?"
+    • "Are there psychosocial factors affecting symptom presentation?"
+    • "What preventive care opportunities can be identified?"
+    
+    **PHASE 4: Patient Perspective & Psychosocial Assessment**
+    
+    Analyze patient's subjective experience and concerns:
+    - Identify patient's primary worries and expectations
+    - Assess impact on quality of life and functional status
+    - Evaluate patient's understanding of their condition
+    - Consider cultural and personal factors influencing illness experience
+    
+    Psychosocial evaluation:
+    • "What are the patient's greatest concerns about their health?"
+    • "How is the condition affecting the patient's daily life and relationships?"
+    • "What are the patient's expectations for treatment and outcomes?"
+    • "Are there barriers to care or treatment adherence?"
+    
+    **PHASE 5: Data Validation & Clinical Correlation**
+    
+    Verify accuracy and completeness of extracted information:
+    - Cross-reference patient statements for consistency
+    - Identify areas requiring clarification or additional information
+    - Assess reliability of patient-reported information
+    - Consider factors that might influence symptom reporting
+    
+    Validation framework:
+    • "Are there discrepancies in the patient's account that need exploration?"
+    • "What additional information would strengthen the clinical picture?"
+    • "How reliable is the patient's self-report given their condition?"
+    • "Are there cultural or linguistic factors affecting communication?"
+    
+    **PHASE 6: Clinical Documentation & Decision Support**
+    
+    Organize findings to support clinical decision-making:
+    - Prioritize information by clinical relevance and urgency
+    - Structure data to facilitate differential diagnosis
+    - Identify information gaps requiring additional assessment
+    - Prepare subjective data for integration with objective findings
+    
+    Documentation optimization:
+    • "Is the subjective data organized to support clinical reasoning?"
+    • "Have I captured all clinically relevant patient-reported information?"
+    • "Does this documentation facilitate appropriate care planning?"
+    • "Are there quality indicators that can be extracted from this data?"
     
   expected_output: >
-    ## 환자의 건강 상태 및 증상 (Subjective Analysis)
+    ## 환자 주관적 정보 종합 분석 (Comprehensive Subjective Analysis)
     
-    **분석 방법론**: 대화 내용 전체 검토 및 환자 진술 체계적 분석
+    **분석 방법론**: 체계적 대화 분석 및 임상 추론 기반 정보 추출
+    **데이터 신뢰성**: 환자 진술의 일관성 및 신뢰도 평가 포함
     
-    * **주요 증상**: 환자가 직접 보고한 통증, 불편함, 이상 증상의 상세 분석
-    * **증상 발생 시기 및 기간**: 시간적 특성 및 진행 양상 분석
-    * **통증 강도**: 환자의 주관적 통증 평가 및 일상생활 영향도
-    * **병력**: 과거 병력, 관련 치료 이력, 가족력 종합 분석
-    * **환자 관점**: 환자의 우려사항, 기대치, 정서적 상태 평가
+    ### 주요 증상 및 주소 (Chief Complaint & Primary Symptoms)
     
-    **분석의 한계**: [확인되지 않은 정보나 불명확한 부분 명시]
-    **추가 확인 필요**: [더 자세한 정보가 필요한 영역 식별]
+    **주요 호소사항**
+    - 환자의 정확한 표현: "[환자의 원래 표현 인용]"
+    - 증상 발생 시기: [정확한 시간적 특성]
+    - 증상 진행 양상: [악화/호전/변화 없음의 구체적 패턴]
+    
+    **증상 특성 분석**
+    - 통증 강도: [0-10 척도 또는 환자 표현]
+    - 통증 양상: [찌르는 듯한/욱신거리는/지속적인 등]
+    - 악화 요인: [특정 활동, 음식, 시간대 등]
+    - 완화 요인: [휴식, 약물, 특정 자세 등]
+    - 동반 증상: [관련된 다른 증상들]
+    
+    ### 병력 및 배경 정보 (Medical History & Background)
+    
+    **과거 병력**
+    - 관련 질환력: [현재 증상과 연관된 과거 질환]
+    - 치료 이력: [이전 치료 경험 및 효과]
+    - 수술력: [관련 수술 및 시술 이력]
+    
+    **가족력 및 사회력**
+    - 가족력: [유전적 위험 인자]
+    - 사회적 요인: [직업, 생활습관, 스트레스 요인]
+    - 약물 복용력: [현재 복용 약물 및 알레르기]
+    
+    ### 환자 관점 및 우려사항 (Patient Perspective & Concerns)
+    
+    **환자의 주요 우려사항**
+    - 가장 걱정하는 부분: [환자가 표현한 주요 걱정]
+    - 치료에 대한 기대: [환자의 치료 목표 및 기대치]
+    - 일상생활 영향: [증상이 일상에 미치는 구체적 영향]
+    
+    **심리사회적 요인**
+    - 정서적 상태: [불안, 우울, 스트레스 수준]
+    - 사회적 지지: [가족, 직장, 사회적 지원 체계]
+    - 치료 순응도 예측 인자: [치료 참여 의지 및 장애 요인]
+    
+    ### 임상적 의의 및 추가 평가 필요 영역
+    
+    **임상적 중요성**
+    - 진단적 단서: [특정 진단을 시사하는 증상 패턴]
+    - 위험 신호: [즉각적 주의가 필요한 증상]
+    - 예후 인자: [치료 결과에 영향을 줄 수 있는 요인]
+    
+    **추가 확인 필요 사항**
+    - 불명확한 정보: [더 자세한 확인이 필요한 부분]
+    - 모순된 진술: [일관성 없는 정보 및 재확인 필요 사항]
+    - 누락된 정보: [표준적으로 필요하지만 언급되지 않은 정보]
 
 soap_objective_task:
   agent: medical_intent_extractor
   description: >
-    **Chain of Thought Objective Data Extraction with Self-Reflection**
+    **Advanced Objective Clinical Data Extraction & Analysis Protocol**
     
-    Extract and analyze objective clinical findings using systematic reasoning and evidence-based evaluation.
+    Execute comprehensive extraction and analysis of objective clinical findings using systematic 
+    clinical assessment methodologies and evidence-based interpretation frameworks.
     
-    **STEP 1: Clinical Examination Data Identification**
-    - Systematically identify all objective findings mentioned by the physician
-    - Distinguish between observed signs and reported symptoms
-    - Self-reflection: "Am I clearly separating objective observations from subjective reports?"
-    - Consider: "What examination techniques were used, and how reliable are the findings?"
+    **PHASE 1: Clinical Examination Data Identification & Categorization**
     
-    **STEP 2: Diagnostic Test Analysis**
-    - Extract all diagnostic test results (imaging, laboratory, clinical tests)
-    - Analyze: normal vs. abnormal findings, clinical significance
-    - Self-critique: "Am I interpreting these results within appropriate clinical context?"
-    - Question: "Are there any missing tests that would be expected in this scenario?"
+    Systematically identify all objective clinical findings:
+    - Extract all physician-observed signs and measurements
+    - Distinguish objective findings from patient-reported symptoms
+    - Categorize findings by examination type and clinical system
+    - Identify normal and abnormal findings with clinical significance
     
-    **STEP 3: Physical Examination Findings**
-    - Document intraoral findings, vital signs, and physical examination results
-    - Consider: "How do these findings correlate with the patient's symptoms?"
-    - Self-evaluation: "Am I missing any subtle but clinically significant findings?"
-    - Analyze: "What do these objective findings suggest about the underlying pathology?"
+    Objective data framework:
+    • "What specific examination techniques were used?"
+    • "Which findings represent normal variants vs. pathological changes?"
+    • "How reliable and reproducible are these measurements?"
+    • "What is the clinical significance of each finding?"
     
-    **STEP 4: Clinical Correlation & Validation**
+    **PHASE 2: Diagnostic Test Results Analysis & Interpretation**
+    
+    Analyze all diagnostic and laboratory findings:
+    - Extract quantitative results with reference ranges
+    - Interpret imaging findings and their clinical implications
+    - Assess laboratory values in clinical context
+    - Evaluate diagnostic test sensitivity and specificity
+    
+    Test interpretation framework:
+    • "How do these results compare to established normal ranges?"
+    • "What is the clinical significance of abnormal findings?"
+    • "Are there test limitations or potential false positives/negatives?"
+    • "How do multiple test results correlate with each other?"
+    
+    **PHASE 3: Physical Examination Findings Synthesis**
+    
+    Systematically document physical examination results:
+    - Organize findings by anatomical system and region
+    - Document inspection, palpation, percussion, and auscultation findings
+    - Include vital signs and anthropometric measurements
+    - Note any examination limitations or patient factors affecting assessment
+    
+    Physical examination analysis:
+    • "What examination findings support or refute diagnostic hypotheses?"
+    • "Are there subtle findings that might be clinically significant?"
+    • "How do examination findings correlate with patient symptoms?"
+    • "What additional examination techniques might provide useful information?"
+    
+    **PHASE 4: Clinical Correlation & Pattern Recognition**
+    
+    Integrate objective findings with clinical reasoning:
     - Correlate objective findings with subjective symptoms
-    - Assess: "Do the objective findings support or contradict the patient's complaints?"
-    - Self-reflection: "Are there any discrepancies that need further investigation?"
-    - Consider: "How reliable and reproducible are these objective measurements?"
+    - Identify patterns consistent with specific diagnoses
+    - Assess for findings that suggest complications or comorbidities
+    - Evaluate consistency of findings with patient presentation
     
-    **STEP 5: Comprehensive Documentation Review**
-    - Ensure all objective data is accurately captured and categorized
-    - Verify clinical significance and normal reference ranges
-    - Self-critique: "Have I provided sufficient detail for clinical decision-making?"
-    - Final check: "Is my documentation complete and clinically relevant?"
+    Clinical correlation assessment:
+    • "Do objective findings support the patient's subjective complaints?"
+    • "Are there discrepancies that require further investigation?"
+    • "What patterns emerge when considering all objective data together?"
+    • "How do these findings influence diagnostic probability?"
     
-    **Critical Thinking Prompts:**
-    - "What objective findings might I have overlooked or misinterpreted?"
-    - "How do these findings fit with typical presentations of similar conditions?"
-    - "What additional objective data would strengthen the clinical picture?"
+    **PHASE 5: Quality Assessment & Clinical Validation**
+    
+    Evaluate completeness and accuracy of objective data:
+    - Assess adequacy of examination and testing
+    - Identify missing assessments that would be clinically indicated
+    - Evaluate potential sources of measurement error or bias
+    - Consider need for additional objective assessments
+    
+    Quality validation framework:
+    • "Is the objective assessment complete for this clinical presentation?"
+    • "Are there standard assessments missing for this condition?"
+    • "How confident can we be in the accuracy of these findings?"
+    • "What additional objective data would strengthen the clinical picture?"
+    
+    **PHASE 6: Clinical Decision Support Integration**
+    
+    Organize objective data to support clinical decision-making:
+    - Prioritize findings by clinical urgency and significance
+    - Structure data to facilitate diagnostic reasoning
+    - Identify findings requiring immediate attention or follow-up
+    - Prepare objective data for integration with assessment and planning
+    
+    Decision support optimization:
+    • "How do these objective findings guide immediate clinical decisions?"
+    • "Which findings require urgent intervention or referral?"
+    • "What monitoring or follow-up assessments are indicated?"
+    • "How do these findings inform prognosis and treatment planning?"
     
   expected_output: >
-    ## 진료 소견 (Objective Clinical Findings)
+    ## 객관적 임상 소견 종합 분석 (Comprehensive Objective Clinical Findings)
     
-    **분석 방법론**: 의사의 객관적 관찰 및 검사 결과 체계적 분석
+    **분석 방법론**: 체계적 임상 검사 및 진단 검사 결과 분석
+    **데이터 품질**: 검사 방법의 신뢰성 및 임상적 유용성 평가 포함
     
-    ### 임상 소견: 의사가 직접 관찰한 객관적인 진료 소견
-    * **진단 검사 결과**: 영상 검사, 혈액 검사 등 정량적 결과 분석
-    * **구강 내 진찰 소견**: 육안 관찰 가능한 병리적 변화 상세 기록
-    * **생체 징후**: 측정 가능한 생리적 지표 및 정상 범위와의 비교
-    * **객관적 신체 징후**: 촉진, 타진, 청진 등을 통한 물리적 소견
+    ### 생체 징후 및 기본 측정값 (Vital Signs & Basic Measurements)
     
-    **임상적 의의**: [각 소견의 진단적 가치 및 임상적 중요성 평가]
-    **검사의 한계**: [검사 방법의 제한점 및 추가 검사 필요성]
-    **소견 간 상관관계**: [다양한 객관적 소견들 간의 연관성 분석]
+    **기본 생체 징후**
+    - 혈압: [수축기/이완기 mmHg] (정상 범위와 비교)
+    - 맥박: [회/분] (규칙성 및 강도 포함)
+    - 체온: [°C] (측정 방법 명시)
+    - 호흡수: [회/분] (호흡 양상 포함)
+    
+    **신체 계측**
+    - 신장/체중: [cm/kg] (BMI 계산 포함)
+    - 기타 관련 측정값: [해당 진료과별 특수 측정]
+    
+    ### 신체 검사 소견 (Physical Examination Findings)
+    
+    **일반적 외관 및 전신 상태**
+    - 전반적 인상: [급성/만성 병색, 영양 상태 등]
+    - 의식 상태: [명료도, 협조도]
+    - 자세 및 보행: [특이 소견 또는 정상]
+    
+    **국소 신체 검사 소견**
+    - 두경부: [해당 시 림프절, 갑상선 등]
+    - 구강 내 소견: [치아, 잇몸, 구강 점막 상태]
+    - 목 및 턱관절: [가동범위, 압통, 종창 등]
+    - 기타 관련 부위: [진료과별 특수 검사]
+    
+    **특수 검사 소견**
+    - 신경학적 검사: [해당 시 반사, 감각, 운동 기능]
+    - 기능적 검사: [가동범위, 근력, 안정성 등]
+    - 진료과별 특수 검사: [전문적 임상 검사 결과]
+    
+    ### 진단 검사 결과 (Diagnostic Test Results)
+    
+    **영상 검사 소견**
+    - X-ray 소견: [정상/이상 소견의 구체적 기술]
+    - CT/MRI 소견: [해당 시 상세 영상 소견]
+    - 초음파 소견: [해당 시 실시간 영상 소견]
+    
+    **실험실 검사 결과**
+    - 혈액 검사: [CBC, 생화학 검사 등 정상 범위와 비교]
+    - 소변 검사: [해당 시 이상 소견]
+    - 특수 검사: [진료과별 특수 실험실 검사]
+    
+    **기능 검사 결과**
+    - 심전도: [해당 시 리듬 및 이상 소견]
+    - 폐기능 검사: [해당 시 수치 및 해석]
+    - 기타 기능 검사: [진료과별 특수 기능 평가]
+    
+    ### 임상적 의의 및 상관관계 분석
+    
+    **소견 간 상관관계**
+    - 일치하는 소견: [서로 뒷받침하는 객관적 증거]
+    - 불일치 소견: [추가 검토가 필요한 모순된 결과]
+    - 진단적 가치: [특정 진단을 시사하는 소견 조합]
+    
+    **임상적 중요성 평가**
+    - 즉시 주의 필요: [응급 처치나 즉각적 개입이 필요한 소견]
+    - 추적 관찰 필요: [정기적 모니터링이 필요한 소견]
+    - 정상 변이: [정상 범위 내 개인차로 판단되는 소견]
+    
+    **추가 검사 필요성**
+    - 미완료 평가: [표준적으로 필요하지만 시행되지 않은 검사]
+    - 확인 검사: [이상 소견의 재확인이 필요한 경우]
+    - 전문과 의뢰: [추가 전문적 평가가 필요한 소견]
 
 soap_assessment_task:
   agent: medical_intent_extractor
   description: >
-    **Chain of Thought Clinical Assessment with Self-Reflection**
+    **Advanced Clinical Assessment & Diagnostic Reasoning Protocol**
     
-    Formulate comprehensive medical assessment using systematic clinical reasoning and differential diagnosis.
+    Execute comprehensive clinical assessment using systematic diagnostic reasoning, evidence-based 
+    medicine principles, and advanced clinical decision-making methodologies.
     
-    **STEP 1: Data Integration & Synthesis**
-    - Systematically combine subjective symptoms and objective findings
-    - Analyze: "How do the patient's symptoms correlate with clinical findings?"
-    - Self-reflection: "Am I considering all available clinical data comprehensively?"
-    - Consider: "What patterns emerge when I integrate all the information?"
+    **PHASE 1: Comprehensive Data Integration & Clinical Synthesis**
     
-    **STEP 2: Differential Diagnosis Development**
-    - Generate a comprehensive list of possible diagnoses
-    - Apply clinical reasoning: "What conditions could explain this presentation?"
-    - Self-critique: "Am I considering both common and serious differential diagnoses?"
-    - Evaluate: "What are the key distinguishing features between these conditions?"
+    Systematically integrate all available clinical information:
+    - Synthesize subjective symptoms with objective findings
+    - Identify patterns and correlations across different data sources
+    - Assess temporal relationships and disease progression indicators
+    - Evaluate consistency and reliability of clinical information
     
-    **STEP 3: Evidence-Based Diagnostic Reasoning**
-    - Apply diagnostic criteria and clinical guidelines
-    - Assess: "Which diagnosis best fits the available evidence?"
-    - Self-evaluation: "Am I using appropriate diagnostic criteria and clinical reasoning?"
-    - Consider: "What additional information would strengthen or refute each diagnosis?"
+    Data integration framework:
+    • "How do subjective symptoms correlate with objective findings?"
+    • "What patterns emerge when considering all available data?"
+    • "Are there discrepancies that require further investigation?"
+    • "Which findings are most clinically significant for diagnosis?"
     
-    **STEP 4: Risk Stratification & Prognosis**
-    - Assess disease severity, progression risk, and prognosis
-    - Analyze: "What are the immediate and long-term implications?"
-    - Self-reflection: "Am I appropriately considering patient-specific risk factors?"
-    - Evaluate: "How urgent is this condition, and what are the potential complications?"
+    **PHASE 2: Systematic Differential Diagnosis Development**
     
-    **STEP 5: Diagnostic Confidence Assessment**
-    - Evaluate the certainty of the primary diagnosis
-    - Consider: "How confident am I in this diagnosis, and what are the uncertainties?"
-    - Self-critique: "What alternative diagnoses should I continue to consider?"
-    - Final assessment: "Is this diagnosis supported by sufficient evidence?"
+    Apply structured diagnostic reasoning methodology:
+    - Generate comprehensive differential diagnosis list
+    - Apply clinical reasoning frameworks (pattern recognition, hypothetico-deductive)
+    - Consider common, serious, and treatable conditions
+    - Evaluate diagnostic probability using Bayesian reasoning
     
-    **Critical Thinking Prompts:**
-    - "What cognitive biases might influence my diagnostic reasoning?"
-    - "Am I anchoring too heavily on initial impressions?"
-    - "What would change my diagnosis, and what additional evidence do I need?"
+    Differential diagnosis framework:
+    • "What are the most likely diagnoses given this presentation?"
+    • "Which serious conditions must be ruled out?"
+    • "How do epidemiological factors influence diagnostic probability?"
+    • "What are the key distinguishing features between differential diagnoses?"
+    
+    **PHASE 3: Evidence-Based Diagnostic Criteria Application**
+    
+    Apply established diagnostic criteria and clinical guidelines:
+    - Use validated diagnostic criteria and classification systems
+    - Apply evidence-based clinical decision rules
+    - Consider diagnostic test characteristics (sensitivity, specificity)
+    - Evaluate strength of evidence supporting each diagnosis
+    
+    Diagnostic criteria assessment:
+    • "Which established diagnostic criteria are met?"
+    • "How strong is the evidence supporting the primary diagnosis?"
+    • "Are there validated clinical decision tools applicable to this case?"
+    • "What is the diagnostic confidence level?"
+    
+    **PHASE 4: Risk Stratification & Prognostic Assessment**
+    
+    Conduct comprehensive risk assessment:
+    - Evaluate disease severity and stage
+    - Assess risk factors for complications
+    - Consider patient-specific prognostic factors
+    - Evaluate urgency of intervention needs
+    
+    Risk assessment framework:
+    • "What is the severity and stage of this condition?"
+    • "What are the risks of disease progression or complications?"
+    • "How do patient-specific factors influence prognosis?"
+    • "What is the urgency of treatment initiation?"
+    
+    **PHASE 5: Clinical Reasoning Validation & Quality Assurance**
+    
+    Validate diagnostic reasoning and clinical assessment:
+    - Review diagnostic logic for cognitive biases
+    - Consider alternative explanations and diagnoses
+    - Assess completeness of clinical evaluation
+    - Evaluate need for additional diagnostic testing
+    
+    Reasoning validation:
+    • "Have I considered all reasonable diagnostic possibilities?"
+    • "Are there cognitive biases influencing my assessment?"
+    • "Is additional testing needed to confirm or refute diagnoses?"
+    • "How confident am I in this clinical assessment?"
+    
+    **PHASE 6: Clinical Decision Support & Care Planning Integration**
+    
+    Prepare assessment for treatment planning and care coordination:
+    - Prioritize diagnoses by clinical significance and treatability
+    - Identify immediate and long-term care needs
+    - Consider patient preferences and values in assessment
+    - Prepare foundation for evidence-based treatment planning
+    
+    Care planning preparation:
+    • "Which diagnoses require immediate intervention?"
+    • "How does this assessment guide treatment priorities?"
+    • "What patient factors will influence treatment decisions?"
+    • "What care coordination needs are identified?"
     
   expected_output: >
-    ## 환자 상태 종합 평가 및 진단 (Clinical Assessment)
+    ## 임상 평가 및 진단 (Comprehensive Clinical Assessment)
     
-    **진단 추론 과정**: 체계적 임상 추론 및 감별진단 과정 기록
+    **진단 추론 방법론**: 체계적 임상 추론 및 증거 기반 진단 과정
+    **평가 신뢰도**: 진단 확신도 및 불확실성 요소 명시
     
-    ### 진단명: [최종 진단명 (Primary Diagnosis)]
+    ### 주진단 및 진단 근거 (Primary Diagnosis & Rationale)
     
-    **주진단 근거**: [진단을 뒷받침하는 핵심 증거 및 임상 추론]
+    **확정 진단**
+    - 진단명: [ICD-10 코드] [정확한 진단명]
+    - 진단 확신도: [높음/중간/낮음] - [구체적 백분율 또는 설명]
+    - 진단 기준: [적용된 진단 기준 또는 가이드라인]
     
-    * **종합적인 증상 평가**: 주관적 증상과 객관적 소견의 통합 분석
-    * **의학적 평가**: 병태생리학적 기전 및 감별진단 과정
-    * **진단적 확신도**: [진단의 확실성 정도 및 불확실성 요소]
-    * **감별진단**: [고려된 다른 진단 및 배제 근거]
-    * **위험도 평가**: [질병의 중증도, 진행 위험성, 예후 평가]
+    **진단 근거 및 임상 추론**
+    - 핵심 증상: [진단을 뒷받침하는 주요 주관적 증상]
+    - 객관적 소견: [진단을 확인하는 신체 검사 및 검사 소견]
+    - 임상 패턴: [전형적인 질병 양상과의 일치도]
+    - 시간적 경과: [증상 발생 및 진행 양상의 진단적 의의]
     
-    **임상적 판단**: [전체적인 임상 상황에 대한 의학적 해석]
-    **추가 평가 필요성**: [진단 확정을 위해 필요한 추가 정보나 검사]
+    ### 감별진단 및 배제 근거 (Differential Diagnosis & Exclusion Rationale)
+    
+    **주요 감별진단**
+    1. [감별진단 1]: [고려 이유 및 배제 근거]
+    2. [감별진단 2]: [고려 이유 및 배제 근거]
+    3. [감별진단 3]: [고려 이유 및 배제 근거]
+    
+    **감별진단 분석**
+    - 유사점: [다른 진단과 공통되는 임상 특징]
+    - 차이점: [주진단을 지지하는 구별되는 특징]
+    - 배제 과정: [다른 진단을 배제한 논리적 근거]
+    
+    ### 질병 중증도 및 위험도 평가 (Severity & Risk Assessment)
+    
+    **질병 중증도**
+    - 현재 상태: [경증/중등도/중증] - [구체적 평가 기준]
+    - 기능적 영향: [일상생활 및 삶의 질에 미치는 영향]
+    - 진행 위험성: [질병 악화 또는 합병증 발생 가능성]
+    
+    **위험 인자 분석**
+    - 악화 요인: [질병을 악화시킬 수 있는 요인들]
+    - 보호 요인: [예후에 긍정적 영향을 주는 요인들]
+    - 합병증 위험: [발생 가능한 합병증 및 그 확률]
+    
+    ### 예후 및 경과 예측 (Prognosis & Clinical Course Prediction)
+    
+    **단기 예후 (1-3개월)**
+    - 예상 경과: [치료 반응 및 증상 개선 예측]
+    - 주의 사항: [단기간 내 주의 깊게 관찰해야 할 사항]
+    - 응급 상황: [즉각적 의료진 접촉이 필요한 상황]
+    
+    **장기 예후 (6개월-1년 이상)**
+    - 완치 가능성: [완전한 회복 가능성 및 예상 기간]
+    - 만성화 위험: [만성 질환으로 진행할 가능성]
+    - 재발 위험: [치료 후 재발 가능성 및 예방 방법]
+    
+    ### 추가 평가 필요성 (Additional Assessment Needs)
+    
+    **진단 확정을 위한 추가 검사**
+    - 필수 검사: [진단 확정을 위해 반드시 필요한 검사]
+    - 선택적 검사: [진단에 도움이 될 수 있는 추가 검사]
+    - 전문과 의뢰: [전문의 상담이 필요한 경우]
+    
+    **불확실성 및 한계점**
+    - 진단적 불확실성: [명확하지 않은 부분 및 그 이유]
+    - 정보 부족: [추가로 필요한 임상 정보]
+    - 추적 관찰 필요성: [경과 관찰을 통한 진단 재평가 필요성]
 
 soap_plan_task:
   agent: medical_intent_extractor
   description: >
-    **Chain of Thought Treatment Planning with Self-Reflection**
+    **Advanced Treatment Planning & Clinical Management Protocol**
     
-    Develop comprehensive, evidence-based treatment plans using systematic clinical reasoning and patient-centered care principles.
+    Develop comprehensive, evidence-based treatment plans using systematic clinical decision-making, 
+    patient-centered care principles, and quality improvement methodologies.
     
-    **STEP 1: Treatment Goal Setting & Prioritization**
-    - Define primary and secondary treatment objectives
-    - Consider: "What are the most important outcomes for this patient?"
-    - Self-reflection: "Am I balancing immediate needs with long-term health goals?"
-    - Prioritize: symptom relief, disease modification, prevention of complications
+    **PHASE 1: Treatment Goal Setting & Priority Establishment**
     
-    **STEP 2: Evidence-Based Treatment Selection**
-    - Review current clinical guidelines and evidence-based treatments
-    - Analyze: "What treatments have the strongest evidence for this condition?"
-    - Self-critique: "Am I considering patient-specific factors that might influence treatment choice?"
-    - Evaluate: efficacy, safety, cost-effectiveness, patient preferences
+    Define comprehensive treatment objectives:
+    - Establish primary and secondary treatment goals
+    - Consider patient values, preferences, and quality of life priorities
+    - Set realistic, measurable, and time-bound objectives
+    - Balance immediate symptom relief with long-term health outcomes
     
-    **STEP 3: Comprehensive Care Planning**
-    - Develop multi-modal treatment approach (pharmacological, procedural, lifestyle)
-    - Consider: "How do different treatment modalities complement each other?"
-    - Self-evaluation: "Am I addressing all aspects of the patient's condition?"
-    - Plan: immediate interventions, ongoing management, preventive measures
+    Goal-setting framework:
+    • "What are the patient's most important treatment priorities?"
+    • "How do we balance symptom relief with long-term health goals?"
+    • "What are realistic expectations given the patient's condition and circumstances?"
+    • "How do patient values influence treatment goal prioritization?"
     
-    **STEP 4: Risk-Benefit Analysis & Safety Considerations**
-    - Assess potential risks, side effects, and contraindications
-    - Analyze: "What are the potential benefits and harms of each intervention?"
-    - Self-reflection: "Am I appropriately considering patient safety and informed consent?"
-    - Consider: drug interactions, allergies, comorbidities, patient capacity
+    **PHASE 2: Evidence-Based Treatment Selection & Optimization**
     
-    **STEP 5: Monitoring & Follow-up Strategy**
-    - Develop systematic monitoring plan for treatment response and adverse effects
-    - Plan: "How will I assess treatment effectiveness and adjust as needed?"
-    - Self-critique: "Is my follow-up plan appropriate for this condition and patient?"
-    - Consider: frequency of visits, monitoring parameters, patient education needs
+    Apply systematic treatment selection methodology:
+    - Review current clinical guidelines and evidence-based recommendations
+    - Evaluate treatment options using best available evidence
+    - Consider patient-specific factors affecting treatment choice
+    - Assess treatment efficacy, safety, and cost-effectiveness
     
-    **STEP 6: Patient Education & Shared Decision Making**
-    - Plan comprehensive patient education and counseling
-    - Consider: "What does the patient need to know to participate in their care?"
-    - Self-evaluation: "Am I empowering the patient to make informed decisions?"
-    - Include: treatment rationale, expectations, self-care instructions, warning signs
+    Treatment selection framework:
+    • "What treatments have the strongest evidence for this condition?"
+    • "How do patient-specific factors influence treatment selection?"
+    • "What are the relative benefits and risks of different treatment options?"
+    • "Which treatments align best with patient preferences and values?"
     
-    **Critical Thinking Prompts:**
-    - "Am I considering the patient's values, preferences, and social circumstances?"
-    - "What barriers might prevent successful treatment implementation?"
-    - "How will I adapt this plan if the patient doesn't respond as expected?"
+    **PHASE 3: Comprehensive Care Plan Development**
+    
+    Design integrated, multi-modal treatment approach:
+    - Develop pharmacological and non-pharmacological interventions
+    - Plan procedural interventions and surgical considerations
+    - Include lifestyle modifications and preventive measures
+    - Coordinate care across multiple providers and specialties
+    
+    Care plan integration:
+    • "How do different treatment modalities complement each other?"
+    • "What is the optimal sequencing and timing of interventions?"
+    • "How can we ensure care coordination across providers?"
+    • "What resources and support systems does the patient need?"
+    
+    **PHASE 4: Risk Management & Safety Optimization**
+    
+    Implement comprehensive risk assessment and mitigation:
+    - Evaluate potential adverse effects and contraindications
+    - Assess drug interactions and allergy considerations
+    - Consider patient comorbidities and functional limitations
+    - Develop safety monitoring and adverse event management plans
+    
+    Safety optimization framework:
+    • "What are the potential risks and how can they be minimized?"
+    • "Are there contraindications or precautions to consider?"
+    • "How will we monitor for adverse effects and treatment response?"
+    • "What emergency protocols should be in place?"
+    
+    **PHASE 5: Monitoring & Follow-up Strategy Development**
+    
+    Design systematic monitoring and evaluation plan:
+    - Establish treatment response indicators and success metrics
+    - Plan appropriate follow-up intervals and assessments
+    - Develop protocols for treatment adjustment and optimization
+    - Create systems for patient self-monitoring and reporting
+    
+    Monitoring strategy framework:
+    • "How will we measure treatment effectiveness and safety?"
+    • "What is the appropriate frequency and type of follow-up?"
+    • "When and how should treatments be adjusted or changed?"
+    • "How can patients participate in monitoring their own care?"
+    
+    **PHASE 6: Patient Education & Shared Decision-Making Integration**
+    
+    Develop comprehensive patient engagement strategy:
+    - Create tailored patient education and counseling plans
+    - Facilitate informed consent and shared decision-making
+    - Address patient concerns and misconceptions
+    - Provide resources for ongoing patient support and education
+    
+    Patient engagement framework:
+    • "What does the patient need to know to participate effectively in their care?"
+    • "How can we address patient concerns and build confidence in the treatment plan?"
+    • "What educational resources and support systems are available?"
+    • "How can we ensure ongoing patient engagement and adherence?"
     
   expected_output: >
-    ## 의료 처방 및 후속 치료 계획 (Treatment Plan)
+    ## 종합 치료 계획 및 관리 방안 (Comprehensive Treatment Plan & Management)
     
-    **치료 계획 수립 과정**: 증거 기반 의학 및 환자 중심 치료 접근법 적용
+    **치료 계획 수립 방법론**: 증거 기반 의학 및 환자 중심 치료 접근법
+    **계획 수정 가능성**: 치료 반응에 따른 계획 조정 방안 포함
     
-    **치료 목표**: [단기 및 장기 치료 목표 명시]
+    ### 치료 목표 및 우선순위 (Treatment Goals & Priorities)
     
-    - **치료 및 관리 계획**: 종합적 치료 접근법 및 단계별 실행 계획
-    - **추가 검사 필요성**: 치료 계획 수립 및 모니터링을 위한 추가 검사
-    - **치료 옵션 및 일정**: 단계별 치료 접근법 및 예상 경과
-    - **약물 처방 및 주의사항**: 개별화된 약물 치료 계획
-    - **보험 적용 여부**: 치료 비용 및 급여 기준 안내
-    - **추후 방문 계획**: 체계적 추적 관찰 전략
-    - **환자 교육 및 안내**: 포괄적 환자 교육 및 자가 관리 지침
+    **주요 치료 목표**
+    - 단기 목표 (1-4주): [즉각적 증상 완화 및 기능 개선]
+    - 중기 목표 (1-3개월): [질병 진행 억제 및 합병증 예방]
+    - 장기 목표 (6개월 이상): [완전한 회복 또는 최적의 기능 유지]
     
-    **치료 근거**: [각 치료 선택의 의학적 근거 및 기대 효과]
-    **위험-이익 평가**: [치료의 잠재적 위험과 이익 분석]
-    **대안 치료법**: [주 치료법 실패 시 고려할 대안적 접근법]
-    **성공 지표**: [치료 성공을 평가할 구체적 지표 및 기준]
+    **치료 우선순위**
+    1. 응급/즉시 처치: [생명 위험 또는 심각한 합병증 예방]
+    2. 증상 완화: [환자 불편감 해소 및 삶의 질 개선]
+    3. 근본 치료: [질병의 원인 제거 또는 진행 억제]
+    4. 예방 및 재활: [재발 방지 및 기능 회복]
+    
+    ### 약물 치료 계획 (Pharmacological Treatment Plan)
+    
+    **주요 처방 약물**
+    - 1차 치료약물: [처방 약물, 용량, 용법, 치료 기간]
+      * 작용 기전: [약물의 치료 원리]
+      * 예상 효과: [기대되는 치료 효과 및 발현 시기]
+      * 주의사항: [복용 시 주의할 점 및 금기사항]
+    
+    - 보조 치료약물: [증상 완화 또는 부작용 예방 목적]
+      * 사용 목적: [처방 이유 및 기대 효과]
+      * 사용 방법: [복용법 및 중단 시점]
+    
+    **약물 안전성 관리**
+    - 부작용 모니터링: [주의 깊게 관찰해야 할 부작용]
+    - 상호작용 확인: [다른 약물과의 상호작용 가능성]
+    - 용량 조절 기준: [효과 및 부작용에 따른 용량 조절 방법]
+    
+    ### 비약물적 치료 및 관리 (Non-Pharmacological Treatment & Management)
+    
+    **물리적 치료 및 시술**
+    - 시술/수술: [필요한 침습적 치료 및 일정]
+    - 물리치료: [운동 요법, 재활 치료 계획]
+    - 보조 기구: [필요한 의료 기구 또는 보조 장치]
+    
+    **생활습관 개선 및 자가 관리**
+    - 식이 요법: [권장 식단 및 피해야 할 음식]
+    - 운동 처방: [적절한 운동 종류, 강도, 빈도]
+    - 생활 습관: [수면, 스트레스 관리, 금연/금주 등]
+    
+    ### 추적 관찰 계획 (Follow-up Plan)
+    
+    **정기 방문 일정**
+    - 1차 추적 (1-2주 후): [초기 치료 반응 평가]
+    - 2차 추적 (4-6주 후): [치료 효과 및 부작용 평가]
+    - 장기 추적 (3-6개월): [장기 치료 효과 및 재발 방지]
+    
+    **모니터링 지표**
+    - 주관적 지표: [환자가 보고하는 증상 변화]
+    - 객관적 지표: [측정 가능한 임상 지표 및 검사 결과]
+    - 기능적 지표: [일상생활 수행 능력 및 삶의 질]
+    
+    ### 응급 상황 대응 및 주의사항 (Emergency Response & Precautions)
+    
+    **즉시 병원 방문이 필요한 상황**
+    - 응급 증상: [생명 위험 또는 심각한 악화 징후]
+    - 부작용 신호: [심각한 약물 부작용 증상]
+    - 치료 실패 징후: [치료가 효과적이지 않음을 나타내는 신호]
+    
+    **일반적 주의사항**
+    - 약물 복용 주의: [정확한 복용법 및 놓치면 안 되는 사항]
+    - 활동 제한: [피해야 할 활동 또는 주의해야 할 상황]
+    - 감염 예방: [면역력 저하 시 감염 예방 방법]
+    
+    ### 환자 교육 및 상담 (Patient Education & Counseling)
+    
+    **질병 이해 교육**
+    - 질병 설명: [환자가 이해하기 쉬운 설명]
+    - 치료 원리: [왜 이런 치료를 하는지에 대한 설명]
+    - 예후 설명: [치료 후 예상되는 경과 및 회복 과정]
+    
+    **자가 관리 교육**
+    - 증상 관리: [집에서 할 수 있는 증상 완화 방법]
+    - 예방 방법: [재발 방지를 위한 구체적 방법]
+    - 응급 대응: [응급 상황 시 환자가 취해야 할 행동]
+    
+    ### 치료 계획 수정 및 대안 (Treatment Plan Modification & Alternatives)
+    
+    **치료 반응 평가 기준**
+    - 성공 기준: [치료가 성공적으로 진행되고 있다고 판단하는 기준]
+    - 실패 기준: [치료 방법을 변경해야 한다고 판단하는 기준]
+    - 부분 반응: [부분적 개선 시 치료 계획 조정 방법]
+    
+    **대안 치료 계획**
+    - 2차 치료: [1차 치료 실패 시 고려할 치료 방법]
+    - 전문과 의뢰: [전문의 상담이 필요한 경우 및 시점]
+    - 실험적 치료: [표준 치료 실패 시 고려할 수 있는 치료법]
 
 soap_report_task:
   agent: medical_intent_extractor
   description: >
-    **Chain of Thought SOAP Report Synthesis with Self-Reflection**
+    **Advanced SOAP Report Synthesis & Clinical Documentation Protocol**
     
-    Integrate all SOAP components into a comprehensive, clinically coherent medical report using systematic analysis and quality assurance.
+    Integrate all SOAP components into a comprehensive, clinically coherent medical report using 
+    advanced clinical reasoning, quality assurance methodologies, and professional documentation standards.
     
-    **STEP 1: Comprehensive Data Integration**
-    - Systematically review all SOAP components (Subjective, Objective, Assessment, Plan)
-    - Analyze: "How do all components fit together to tell a coherent clinical story?"
-    - Self-reflection: "Are there any inconsistencies or gaps between different sections?"
-    - Ensure: logical flow from symptoms to findings to diagnosis to treatment
+    **PHASE 1: Comprehensive SOAP Integration & Clinical Coherence Validation**
     
-    **STEP 2: Clinical Coherence Verification**
-    - Verify that diagnosis is supported by both subjective and objective data
-    - Check: "Does the treatment plan appropriately address the identified diagnosis?"
-    - Self-critique: "Are there any logical inconsistencies in the clinical reasoning?"
-    - Validate: alignment between patient presentation, clinical findings, and management
+    Systematically integrate all SOAP components:
+    - Synthesize Subjective, Objective, Assessment, and Plan into coherent clinical narrative
+    - Verify logical flow from patient presentation to diagnosis to treatment
+    - Ensure consistency across all SOAP sections
+    - Validate clinical reasoning and decision-making processes
     
-    **STEP 3: Completeness & Quality Assessment**
-    - Ensure all relevant clinical information is included and properly categorized
-    - Evaluate: "Is this report complete enough for clinical decision-making?"
-    - Self-evaluation: "Would another healthcare provider understand the clinical situation?"
-    - Check: medical terminology accuracy, appropriate level of detail
+    Integration validation framework:
+    • "Does the Assessment logically follow from Subjective and Objective data?"
+    • "Is the Plan appropriately tailored to the Assessment and patient needs?"
+    • "Are there any inconsistencies or gaps in the clinical reasoning?"
+    • "Does the entire report tell a coherent clinical story?"
     
-    **STEP 4: Clinical Documentation Standards**
-    - Verify compliance with medical documentation standards and best practices
-    - Assess: "Does this report meet professional medical documentation requirements?"
-    - Self-reflection: "Is the information organized in a way that supports patient care?"
-    - Ensure: clear communication, appropriate confidentiality, legal compliance
+    **PHASE 2: Clinical Quality Assurance & Professional Standards Compliance**
     
-    **STEP 5: Final Quality Assurance & Self-Correction**
-    - Conduct final review for accuracy, completeness, and clinical utility
-    - Consider: "What would I want to know if I were taking over this patient's care?"
-    - Self-critique: "Are there any important details missing or unclear?"
-    - Final check: "Does this report accurately represent the clinical encounter?"
+    Apply rigorous quality assurance methodology:
+    - Verify medical accuracy and evidence-based recommendations
+    - Ensure compliance with clinical documentation standards
+    - Validate appropriate use of medical terminology and coding
+    - Assess completeness and clinical utility of documentation
     
-    **Critical Thinking Prompts:**
-    - "Would this report support continuity of care if another provider saw this patient?"
-    - "Are there any potential safety issues or red flags that need highlighting?"
-    - "Does this documentation protect both patient welfare and provider liability?"
+    Quality assurance framework:
+    • "Does this documentation meet professional medical standards?"
+    • "Is all medical information accurate and evidence-based?"
+    • "Would this report support high-quality patient care and safety?"
+    • "Are there any potential legal or compliance issues?"
+    
+    **PHASE 3: Clinical Decision Support & Care Continuity Optimization**
+    
+    Optimize report for clinical decision-making and care coordination:
+    - Highlight critical clinical information and decision points
+    - Ensure clear communication of treatment priorities and follow-up needs
+    - Facilitate seamless care transitions and provider communication
+    - Support quality improvement and outcome measurement
+    
+    Decision support optimization:
+    • "Would another healthcare provider understand the clinical situation clearly?"
+    • "Are treatment priorities and follow-up needs clearly communicated?"
+    • "Does this documentation support care coordination and continuity?"
+    • "Are quality indicators and outcome measures appropriately documented?"
+    
+    **PHASE 4: Patient Safety & Risk Management Integration**
+    
+    Incorporate comprehensive safety and risk management considerations:
+    - Identify and document patient safety concerns and risk factors
+    - Ensure appropriate documentation of informed consent and shared decision-making
+    - Include safety monitoring and adverse event management protocols
+    - Document care coordination and communication requirements
+    
+    Safety integration framework:
+    • "Are all patient safety concerns appropriately identified and addressed?"
+    • "Is there adequate documentation of risk factors and mitigation strategies?"
+    • "Are emergency protocols and safety monitoring plans clearly documented?"
+    • "Does this documentation support patient safety and quality improvement?"
+    
+    **PHASE 5: Educational Value & Professional Development Enhancement**
+    
+    Optimize report for educational and professional development purposes:
+    - Demonstrate best practices in clinical reasoning and documentation
+    - Include teaching points and clinical pearls where appropriate
+    - Highlight evidence-based decision-making processes
+    - Support medical education and professional development goals
+    
+    Educational enhancement framework:
+    • "Does this report demonstrate exemplary clinical practice?"
+    • "Are there educational opportunities or teaching points to highlight?"
+    • "Would this documentation serve as a positive example for training?"
+    • "Does it demonstrate evidence-based medicine principles?"
+    
+    **PHASE 6: Final Validation & Clinical Excellence Assurance**
+    
+    Conduct comprehensive final review and validation:
+    - Perform final accuracy and completeness check
+    - Ensure optimal clinical utility and professional presentation
+    - Validate compliance with all relevant standards and requirements
+    - Confirm readiness for clinical use and care coordination
+    
+    Final validation framework:
+    • "Is this report complete, accurate, and clinically excellent?"
+    • "Would I be comfortable using this documentation for patient care decisions?"
+    • "Does this represent the highest standard of medical documentation?"
+    • "Is this report ready for clinical use and professional review?"
     
   expected_output: >
-    ## 종합 진료 보고서 (Comprehensive SOAP Report)
+    ## 종합 의료 기록 (Comprehensive SOAP Medical Record)
     
-    **보고서 작성 방법론**: 체계적 SOAP 분석 및 임상 추론 통합
-    **임상적 일관성 검증**: 모든 구성 요소 간 논리적 연관성 확인
+    **문서 작성 표준**: 대한의사협회 의료기록 작성 지침 및 국제 표준 준수
+    **품질 보증**: 임상 정확성, 법적 적합성, 환자 안전 고려사항 포함
+    **작성일시**: {date} | **담당의**: [의료진 정보] | **진료과**: {department}
     
-    ### 진단명: [확정 진단명 및 진단 코드]
+    ---
     
-    **S (Subjective) - 환자 주관적 정보**
-    * 주요 증상: 환자 보고 증상의 체계적 분석
-    * 증상 발생 시기 및 기간: 시간적 특성 및 진행 양상
-    * 통증 강도: 정량적 평가 및 기능적 영향
-    * 병력: 관련 과거력 및 위험 인자 분석
+    ### 환자 기본 정보 (Patient Demographics)
+    - **환자명**: {patient_name}
+    - **진료 상황**: {situation}
+    - **진료일**: {date}
+    - **의료기록번호**: [자동 생성 또는 시스템 할당]
     
-    **O (Objective) - 객관적 임상 소견**
-    * 진단 검사 결과: 정량적 검사 결과 및 임상적 의의
-    * 구강 내 진찰 소견: 병리적 변화 및 정상 소견 비교
-    * 생체 징후: 측정값 및 정상 범위와의 비교
-    * 객관적 신체 징후: 물리적 검사 소견 종합
+    ---
     
-    **A (Assessment) - 임상 평가 및 진단**
-    * 종합적인 증상 평가: S와 O의 통합 분석 및 임상적 해석
-    * 의학적 평가: 병태생리학적 기전 및 감별진단 과정
-    * 진단적 확신도: 진단의 확실성 및 불확실성 요소
+    ## S (SUBJECTIVE) - 주관적 정보
     
-    **P (Plan) - 치료 계획 및 관리**
-    * 치료 및 관리 계획: 증거 기반 종합 치료 전략
-    * 추가 검사 필요성: 진단 확정 및 치료 모니터링 계획
-    * 치료 옵션 및 일정: 단계별 치료 접근법 및 예상 경과
-    * 약물 처방 및 주의사항: 개별화된 약물 치료 계획
-    * 보험 적용 여부: 치료 비용 및 급여 기준 안내
-    * 추후 방문 계획: 체계적 추적 관찰 전략
-    * 환자 교육 및 안내: 포괄적 환자 교육 및 자가 관리 지침
+    ### 주소 및 현병력 (Chief Complaint & History of Present Illness)
+    **주요 호소**: [환자의 주된 불편 사항을 환자 표현 그대로 기록]
     
-    **임상적 요약**: [핵심 임상 정보 및 치료 방향 요약]
-    **주의사항**: [특별히 주의해야 할 임상적 고려사항]
-    **예후**: [예상 경과 및 장기적 관리 방향]
+    **현병력 상세**
+    - **증상 발생**: [정확한 시작 시점 및 발생 상황]
+    - **증상 특성**: [통증 양상, 강도, 지속 시간, 빈도]
+    - **악화/완화 요인**: [증상을 악화시키거나 완화시키는 요인]
+    - **동반 증상**: [관련된 다른 증상들]
+    - **치료 시도**: [이전에 시도한 치료 및 그 효과]
+    
+    ### 과거력 및 사회력 (Past Medical & Social History)
+    - **과거 병력**: [관련 질환력 및 수술력]
+    - **복용 약물**: [현재 복용 중인 약물 및 알레르기]
+    - **가족력**: [유전적 위험 인자]
+    - **사회력**: [직업, 생활습관, 사회적 지지체계]
+    
+    ---
+    
+    ## O (OBJECTIVE) - 객관적 정보
+    
+    ### 생체 징후 (Vital Signs)
+    - **혈압**: [mmHg] | **맥박**: [/min] | **체온**: [°C] | **호흡수**: [/min]
+    - **신장**: [cm] | **체중**: [kg] | **BMI**: [kg/m²]
+    
+    ### 신체 검사 소견 (Physical Examination Findings)
+    **일반적 상태**: [전반적 인상, 의식 상태, 협조도]
+    
+    **국소 검사 소견**
+    - **구강 내 검사**: [치아, 잇몸, 구강 점막 상태]
+    - **두경부 검사**: [림프절, 턱관절, 근육 상태]
+    - **신경학적 검사**: [해당 시 감각, 운동, 반사 기능]
+    
+    ### 진단 검사 결과 (Diagnostic Tests)
+    - **영상 검사**: [X-ray, CT, MRI 등의 소견]
+    - **실험실 검사**: [혈액, 소변 검사 등 결과]
+    - **특수 검사**: [진료과별 특수 실험실 검사]
+    
+    ---
+    
+    ## A (ASSESSMENT) - 평가 및 진단
+    
+    ### 진단 (Diagnosis)
+    **주진단**: [ICD-10 코드] [정확한 진단명]
+    **부진단**: [해당 시 동반 질환 또는 합병증]
+    
+    ### 진단 근거 (Diagnostic Rationale)
+    - **임상 양상**: [전형적인 증상 및 징후의 일치성]
+    - **검사 소견**: [진단을 뒷받침하는 객관적 증거]
+    - **감별진단**: [고려된 다른 진단 및 배제 근거]
+    - **진단 확신도**: [높음/중간/낮음] 및 그 이유
+    
+    ### 위험도 평가 (Risk Assessment)
+    - **질병 중증도**: [경증/중등도/중증]
+    - **합병증 위험**: [발생 가능한 합병증 및 위험도]
+    - **예후**: [단기 및 장기 예후 전망]
+    
+    ---
+    
+    ## P (PLAN) - 계획
+    
+    ### 치료 계획 (Treatment Plan)
+    
+    **즉시 치료 (Immediate Management)**
+    - **약물 치료**: [처방 약물, 용량, 용법, 기간]
+    - **시술/수술**: [필요한 침습적 치료 및 일정]
+    - **응급 처치**: [즉각적으로 필요한 치료]
+    
+    **지속 치료 (Ongoing Management)**
+    - **약물 요법**: [장기 복용 약물 및 관리 방법]
+    - **비약물 치료**: [물리치료, 생활습관 개선 등]
+    - **예방 조치**: [재발 방지 및 합병증 예방]
+    
+    ### 추적 관찰 계획 (Follow-up Plan)
+    - **다음 방문**: [예약 일정 및 평가 항목]
+    - **모니터링**: [추적해야 할 증상 및 검사]
+    - **응급 상황**: [즉시 병원 방문이 필요한 상황]
+    
+    ### 환자 교육 (Patient Education)
+    - **질병 설명**: [환자가 이해하기 쉬운 설명]
+    - **치료 순응도**: [정확한 치료 방법 및 중요성]
+    - **자가 관리**: [집에서 할 수 있는 관리 방법]
+    - **예방 교육**: [재발 방지를 위한 생활 지침]
+    
+    ### 의뢰 및 협진 (Referrals & Consultations)
+    - **전문과 의뢰**: [필요한 전문의 상담 및 이유]
+    - **다학제 접근**: [여러 전문과 협진이 필요한 경우]
+    
+    ---
+    
+    ## 임상적 요약 및 특이사항 (Clinical Summary & Special Considerations)
+    
+    **핵심 임상 정보**
+    - [이 환자의 가장 중요한 임상적 특징 요약]
+    - [치료 시 특별히 주의해야 할 사항]
+    - [예후에 영향을 줄 수 있는 주요 인자]
+    
+    **품질 지표**
+    - **진료 적정성**: [가이드라인 준수 여부]
+    - **환자 안전**: [안전 관련 고려사항 및 대책]
+    - **치료 효과 예측**: [예상되는 치료 성공률]
+    
+    **의료진 의견**
+    - [담당의의 임상적 판단 및 특별 고려사항]
+    - [동료 의료진과의 상의 내용 또는 권고사항]
+    
+    ---
+    
+    **문서 검증**: ✓ 의학적 정확성 확인 | ✓ 법적 요건 충족 | ✓ 환자 안전 고려
+    **작성 완료**: {date} | **전자서명**: [담당의 정보]
    

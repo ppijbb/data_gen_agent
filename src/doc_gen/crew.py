@@ -1,10 +1,10 @@
-
 import os
 import json
 from datetime import datetime
 from crewai import Agent, Crew, Process, Task, LLM
 from crewai.project import CrewBase, agent, crew, task
 import vertexai
+import logging
 
 from langchain.agents import Tool
 from mcp import StdioServerParameters
@@ -13,19 +13,39 @@ from .tools.custom_tool import (
     MedicalDocumentTemplateTool, MedicalDialogueSampleTool,
     final_parser, DuckDuckGoSearchRun, ArxivTool, CrewQuery) #PubmedTool
 
+# 로깅 설정
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
+# MCP 서버 파라미터 설정
 serverparams = StdioServerParameters(
     command="uvx",
-    args=["--quiet", "pubmedmcp@0.1.3"],
+    args=["pubmedmcp@0.1.3"],
     env={"UV_PYTHON": "3.12", **os.environ},
 )
 
+def safe_mcp_adapter(server_params):
+    """MCP Adapter를 안전하게 초기화하는 함수"""
+    try:
+        adapter = MCPServerAdapter(server_params)
+        tools = adapter.__enter__()
+        logger.info(f"MCP Adapter 성공적으로 초기화됨. 도구 수: {len(tools) if tools else 0}")
+        return tools
+    except Exception as e:
+        logger.warning(f"MCP Adapter 초기화 실패: {e}")
+        logger.info("기본 검색 도구로 대체합니다.")
+        # 대체 도구들 반환
+        return [
+            DuckDuckGoSearchRun(),
+            ArxivTool(),
+        ]
 
 # Vertex AI 설정
 project_id = os.getenv("GOOGLE_CLOUD_PROJECT")
 location = os.getenv("GOOGLE_CLOUD_LOCATION", "us-central1")
 model = os.getenv("MODEL", "google/gemini-2.0-flash-001")
 creds = os.getenv("GOOGLE_APPLICATION_CREDENTIALS")
+
 # Vertex AI 초기화
 vertexai.init(project=project_id, location=location)
 
@@ -55,15 +75,15 @@ class Crewagent():
 	
 	@agent
 	def domain_searcher(self) -> Agent:
-		with MCPServerAdapter(serverparams) as tools:
-			return Agent(
-				config=self.agents_config['Domain_Searcher'],
-				tools=[DuckDuckGoSearchRun()] + tools,
-				step_callback=final_parser,
-				verbose=True,
-				max_iter=1,
-				llm=llm,
-			)
+		# MCP Adapter를 안전하게 초기화
+		return Agent(
+			config=self.agents_config['Domain_Searcher'],
+			tools=safe_mcp_adapter(serverparams),
+			step_callback=final_parser,
+			verbose=True,
+			max_iter=1,
+			llm=llm,
+		)
 
 	@agent
 	def conversation_generator(self) -> Agent:
