@@ -12,3 +12,4 @@ pyproject-old.toml
 *.lock
 browser-state-*.json
 nas
+mcp_agent.secrets.yaml
