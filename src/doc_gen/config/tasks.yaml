@@ -475,7 +475,7 @@ soap_objective_task:
     • "Which findings require urgent intervention or referral?"
     • "What monitoring or follow-up assessments are indicated?"
     • "How do these findings inform prognosis and treatment planning?"
-    
+
   expected_output: >
     ## 객관적 임상 소견 종합 분석 (Comprehensive Objective Clinical Findings)
     
@@ -637,7 +637,7 @@ soap_assessment_task:
     • "How does this assessment guide treatment priorities?"
     • "What patient factors will influence treatment decisions?"
     • "What care coordination needs are identified?"
-    
+
   expected_output: >
     ## 임상 평가 및 진단 (Comprehensive Clinical Assessment)
     
@@ -796,7 +796,7 @@ soap_plan_task:
     • "How can we address patient concerns and build confidence in the treatment plan?"
     • "What educational resources and support systems are available?"
     • "How can we ensure ongoing patient engagement and adherence?"
-    
+
   expected_output: >
     ## 종합 치료 계획 및 관리 방안 (Comprehensive Treatment Plan & Management)
     
@@ -984,7 +984,7 @@ soap_report_task:
     • "Would I be comfortable using this documentation for patient care decisions?"
     • "Does this represent the highest standard of medical documentation?"
     • "Is this report ready for clinical use and professional review?"
-    
+
   expected_output: >
     ## 종합 의료 기록 (Comprehensive SOAP Medical Record)
     

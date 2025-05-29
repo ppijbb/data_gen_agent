@@ -14,25 +14,41 @@ from .tools.custom_tool import (
     final_parser, DuckDuckGoSearchRun, ArxivTool, CrewQuery) #PubmedTool
 
 # 로깅 설정
-logging.basicConfig(level=logging.INFO)
+logging.basicConfig(level=logging.DEBUG)
 logger = logging.getLogger(__name__)
 
 # MCP 서버 파라미터 설정
-serverparams = StdioServerParameters(
-    command="uvx",
-    args=["pubmedmcp@0.1.3"],
-    env={"UV_PYTHON": "3.12", **os.environ},
-)
+serverparams = [
+    # StdioServerParameters(
+    #     name="pubmed",
+	# 	command="uvx",
+	# 	args=["pubmedmcp@latest"],
+	# 	env={
+    #   		"UV_PYTHON": "3.12",
+    #     	"UV_PRERELEASE": "allow",
+    #     }),
+    # StdioServerParameters(
+    #     name="fetch",
+    #     command="uvx",
+    #     args=["mcp-server-fetch"]),
+    StdioServerParameters(
+            name="g-search",
+            command="npx",
+            args=["-y", "g-search-mcp"]),
+    # StdioServerParameters(
+    #      name="filesystem",
+	# 	command="npx",
+	# 	args=["-y", "@modelcontextprotocol/server-filesystem"])
+ ]
 
 def safe_mcp_adapter(server_params):
-    """MCP Adapter를 안전하게 초기화하는 함수"""
     try:
         adapter = MCPServerAdapter(server_params)
         tools = adapter.__enter__()
-        logger.info(f"MCP Adapter 성공적으로 초기화됨. 도구 수: {len(tools) if tools else 0}")
+        logger.info(f"MCP Adapter 성공적으로 초기화됨. 도구 수: {len(tools) if tools else 0}({[tool.name for tool in tools]})")
         return tools
     except Exception as e:
-        logger.warning(f"MCP Adapter 초기화 실패: {e}")
+        logger.info(f"MCP Adapter 초기화 실패: {e}")
         logger.info("기본 검색 도구로 대체합니다.")
         # 대체 도구들 반환
         return [
@@ -43,17 +59,17 @@ def safe_mcp_adapter(server_params):
 # Vertex AI 설정
 project_id = os.getenv("GOOGLE_CLOUD_PROJECT")
 location = os.getenv("GOOGLE_CLOUD_LOCATION", "us-central1")
-model = os.getenv("MODEL", "google/gemini-2.0-flash-001")
+model = os.getenv("MODEL", "google/gemini-2.0-flash-lite-001")
 creds = os.getenv("GOOGLE_APPLICATION_CREDENTIALS")
 
 # Vertex AI 초기화
 vertexai.init(project=project_id, location=location)
-
 llm = LLM(
     model=model,
-    temperature=0.7,
-    max_tokens=2048
+    temperature=0.3,
+    max_tokens=1024
 )
+print(llm.model)
 
 # PubMed 검색 도구 설정
 # pub = PubmedQueryRun()
@@ -81,7 +97,7 @@ class Crewagent():
 			tools=safe_mcp_adapter(serverparams),
 			step_callback=final_parser,
 			verbose=True,
-			max_iter=1,
+			max_iter=3,
 			llm=llm,
 		)
 

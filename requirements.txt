@@ -3,6 +3,7 @@ crewai-tools[mcp]
 annotated-types>=0.7.0
 transformers
 arxiv
+pubmedclient
 requests==2.31.0
 duckduckgo-search>=6.2.13
 PyMuPDF>=1.24.11
@@ -26,4 +27,7 @@ msgpack>=1.0.7
 asgi-lifespan>=2.1.0
 modelscope>=1.19.2
 google>=3.0.0
-google-cloud-aiplatform>=1.93.1,<2.0.0 
+google-cloud-aiplatform>=1.93.1,<2.0.0
+mcp>=1.9.1
+mcpadapt>=0.1.9
+mcp-agent>=0.0.21
