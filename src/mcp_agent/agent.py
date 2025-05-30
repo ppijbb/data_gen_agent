@@ -61,17 +61,6 @@ class SyntheticDataKitIntegration:
         except (subprocess.TimeoutExpired, FileNotFoundError):
             return False
     
-    def install_kit(self):
-        """Install synthetic-data-kit via pip"""
-        try:
-            subprocess.run(
-                ["pip", "install", "synthetic-data-kit"], 
-                check=True, capture_output=True, text=True
-            )
-            return True
-        except subprocess.CalledProcessError:
-            return False
-    
     def system_check(self):
         """Run system check for synthetic-data-kit"""
         try:
@@ -260,12 +249,8 @@ async def main():
             
             # Check if SDK is installed
             if not sdk.check_installation():
-                logger.info("Installing synthetic-data-kit...")
-                if sdk.install_kit():
-                    logger.info("✅ Synthetic Data Kit installed successfully")
-                else:
-                    logger.error("❌ Failed to install Synthetic Data Kit")
-                    return False
+                logger.error("❌ Failed to install Synthetic Data Kit")
+                return False
             
             # Run system check
             success, stdout, stderr = sdk.system_check()

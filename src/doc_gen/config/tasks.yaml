@@ -212,16 +212,16 @@ conversation_generation_task:
     **Medical Dialogue Script**
     Format: Natural Korean conversation with appropriate medical terminology
     
-    의사: [Opening greeting and rapport building]
-    환자: [Realistic patient response with appropriate concern level]
-    의사: [Systematic history taking with empathetic responses]
-    환자: [Natural patient questions and clarifications]
-    의사: [Clear explanation of findings and recommendations]
-    환자: [Patient concerns and decision-making participation]
-    의사: [Shared decision-making and care planning]
-    환자: [Final questions and care plan confirmation]
+    의사: [Opening greeting and rapport building] (with no translation, korean sentence only)
+    환자: [Realistic patient response with appropriate concern level] (with no translation, korean sentence only)
+    의사: [Systematic history taking with empathetic responses] (with no translation, korean sentence only)
+    환자: [Natural patient questions and clarifications] (with no translation, korean sentence only)
+    의사: [Clear explanation of findings and recommendations] (with no translation, korean sentence only)
+    환자: [Patient concerns and decision-making participation] (with no translation, korean sentence only)
+    의사: [Shared decision-making and care planning] (with no translation, korean sentence only)
+    환자: [Final questions and care plan confirmation] (with no translation, korean sentence only)
     
-    (Minimum 25-30 dialogue exchanges with natural flow and realistic medical content)
+    (Minimum 45-60 dialogue exchanges with natural flow and realistic medical content)
     
     **Communication Quality Indicators**
     - Patient-centered communication techniques demonstrated
