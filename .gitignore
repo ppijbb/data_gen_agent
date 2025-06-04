@@ -13,3 +13,4 @@ pyproject-old.toml
 browser-state-*.json
 nas
 mcp_agent.secrets.yaml
+logs/
