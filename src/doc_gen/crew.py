@@ -35,6 +35,10 @@ serverparams = [
             name="g-search",
             command="npx",
             args=["-y", "g-search-mcp"]),
+    StdioServerParameters(
+            name="naver-search",
+            command="npx",
+            args=["-y", "@smithery/cli@latest", "run", "@block/code-mcp", "--key", "8416adbd-cb03-490d-b33c-2598883358b0"]),
     # StdioServerParameters(
     #      name="filesystem",
 	# 	command="npx",
