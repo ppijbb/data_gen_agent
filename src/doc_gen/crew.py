@@ -68,6 +68,9 @@ location = os.getenv("GOOGLE_CLOUD_LOCATION", "us-central1")
 model = os.getenv("MODEL", "openai/gemini-2.0-flash-lite-001")
 creds = os.getenv("GOOGLE_APPLICATION_CREDENTIALS")
 
+# Agent 출력 루트: AGENT_OUTPUT_BASE 미설정 시 기존 경로, "outputs" 등으로 설정 시 로컬 테스트용
+AGENT_OUTPUT_BASE = os.getenv("AGENT_OUTPUT_BASE", "/outputs")
+
 # Vertex AI 초기화
 vertexai.init(project=project_id, location=location)
 llm = LLM(
@@ -128,29 +131,29 @@ class Crewagent():
 			llm=llm,
 		)
 
-	# @agent
-	# def medical_interpreter(self) -> Agent:
-	# 	return Agent(
-	# 		config=self.agents_config['Medical_Interpreter'],
-	# 		verbose=True,
-	# 		max_iter=5,
-	# 		step_callback=final_parser
-	# 	)
+	@agent
+	def medical_interpreter(self) -> Agent:
+		return Agent(
+			config=self.agents_config['Medical_Interpreter'],
+			verbose=True,
+			max_iter=5,
+			step_callback=final_parser
+		)
 
-	# @agent
-	# def medical_report_writer(self) -> Agent:
-	# 	return Agent(
-	# 		config=self.agents_config['Medical_Report_Writer'],
-	# 		verbose=True,
-	# 		max_iter=5,
-	# 		step_callback=final_parser
-    #     )
+	@agent
+	def medical_report_writer(self) -> Agent:
+		return Agent(
+			config=self.agents_config['Medical_Report_Writer'],
+			verbose=True,
+			max_iter=5,
+			step_callback=final_parser
+        )
 
 	@task 
 	def domain_searching_task(self) -> Task:
 		return Task(
 			config=self.tasks_config['domain_searching_task'],
-			#output_file=f'outputs/domain_report_{self._get_time_now()}.txt'
+			#output_file=f'{AGENT_OUTPUT_BASE}/domain_report_{self._get_time_now()}.txt'
 		)
 
 	@task 
@@ -158,54 +161,54 @@ class Crewagent():
 		return Task(
 			config=self.tasks_config['conversation_generation_task'],
 			context=[self.domain_searching_task()],
-			output_file=f'outputs/dialouge_{self._get_time_now()}.txt'
+			output_file=f'{AGENT_OUTPUT_BASE}/dialogue_{self._get_time_now()}.txt'
 		)
 
-	# @task 
-	# def intent_extraction_task(self) -> Task:
-	# 	return Task(
-	# 		config=self.tasks_config['intent_extraction_task'],
-	# 		context=[self.conversation_generation_task()],
-	# 		#output_file=f'outputs/intents_{self._get_time_now()}.txt',
-	#         output_file=f'outputs/intents_{self._get_time_now()}.md'
-	# 		#output_file=f'outputs/intents_{self._get_time_now()}.xml'		
-	# 	)
+	@task 
+	def intent_extraction_task(self) -> Task:
+		return Task(
+			config=self.tasks_config['intent_extraction_task'],
+			context=[self.conversation_generation_task()],
+			#output_file=f'{AGENT_OUTPUT_BASE}/intents_{self._get_time_now()}.txt',
+	        output_file=f'{AGENT_OUTPUT_BASE}/intents_{self._get_time_now()}.md'
+			#output_file=f'{AGENT_OUTPUT_BASE}/intents_{self._get_time_now()}.xml'		
+		)
 
-	# @task
-	# def consultation_analysis_task(self) -> Task:
-	# 	return Task(
-	# 		config=self.tasks_config['consultation_analysis_task'],
-	# 		context=[self.conversation_generation_task(), self.intent_extraction_task()],
-	# 		#output_file=f'outputs/summary_{self._get_time_now()}.txt'
-	# 		output_file=f'outputs/summary_{self._get_time_now()}.md'
-	# 		#output_file=f'outputs/summary_{self._get_time_now()}.xml'		
-	# 	)
+	@task
+	def consultation_analysis_task(self) -> Task:
+		return Task(
+			config=self.tasks_config['consultation_analysis_task'],
+			context=[self.conversation_generation_task(), self.intent_extraction_task()],
+			#output_file=f'{AGENT_OUTPUT_BASE}/summary_{self._get_time_now()}.txt'
+			output_file=f'{AGENT_OUTPUT_BASE}/summary_{self._get_time_now()}.md'
+			#output_file=f'{AGENT_OUTPUT_BASE}/summary_{self._get_time_now()}.xml'		
+		)
 
-	# @task 
-	# def report_generation_task(self) -> Task:
-	# 	return Task(
-	# 		config=self.tasks_config['report_generation_task'],
-	# 		context=[self.conversation_generation_task(), self.intent_extraction_task(), self.consultation_analysis_task()],
-	# 		output_file=f'outputs/report_{self._get_time_now()}.md'
-	# 		#output_file=f'outputs/report_{self._get_time_now()}.xml'
-	# 	)
+	@task 
+	def report_generation_task(self) -> Task:
+		return Task(
+			config=self.tasks_config['report_generation_task'],
+			context=[self.conversation_generation_task(), self.intent_extraction_task(), self.consultation_analysis_task()],
+			output_file=f'{AGENT_OUTPUT_BASE}/report_{self._get_time_now()}.md'
+			#output_file=f'{AGENT_OUTPUT_BASE}/report_{self._get_time_now()}.xml'
+		)
 
-	# @task 
-	# def treatment_searching_task(self) -> Task:
-	# 	return Task(
-	# 		config=self.tasks_config['treatment_searching_task'],
-	# 		context=[self.conversation_generation_task(), self.intent_extraction_task(), self.consultation_analysis_task(), self.report_generation_task()],
-	# 		output_file=f'/nas/glory/agent_output/treatment_{self._get_time_now()}.md'
-	# 		#output_file=f'outputs/treatment_{self._get_time_now()}.xml'
-	# 	)
+	@task 
+	def treatment_searching_task(self) -> Task:
+		return Task(
+			config=self.tasks_config['treatment_searching_task'],
+			context=[self.conversation_generation_task(), self.intent_extraction_task(), self.consultation_analysis_task(), self.report_generation_task()],
+			output_file=f'{AGENT_OUTPUT_BASE}/treatment_{self._get_time_now()}.md'
+			#output_file=f'{AGENT_OUTPUT_BASE}/treatment_{self._get_time_now()}.xml'
+		)
 
 	@task
 	def soap_subjective_task(self) -> Task:
 		return Task(
 			config=self.tasks_config['soap_subjective_task'],
 			context=[self.conversation_generation_task()],
-			output_file=f'/nas/glory/agent_output/soap_subject_{self._get_time_now()}.md'
-			#output_file=f'outputs/soap_subject_{self._get_time_now()}.xml'
+			output_file=f'{AGENT_OUTPUT_BASE}/soap_subject_{self._get_time_now()}.md'
+			#output_file=f'{AGENT_OUTPUT_BASE}/soap_subject_{self._get_time_now()}.xml'
 	
 		)
 
@@ -215,8 +218,8 @@ class Crewagent():
 		return Task(
 			config=self.tasks_config['soap_objective_task'],
 			context=[self.conversation_generation_task()],
-			output_file=f'/nas/glory/agent_output/soap_object_{self._get_time_now()}.md'
-			#output_file=f'outputs/soap_object_{self._get_time_now()}.xml'
+			output_file=f'{AGENT_OUTPUT_BASE}/soap_object_{self._get_time_now()}.md'
+			#output_file=f'{AGENT_OUTPUT_BASE}/soap_object_{self._get_time_now()}.xml'
 		)
 	
 	@task
@@ -224,8 +227,8 @@ class Crewagent():
 		return Task(
 			config=self.tasks_config['soap_assessment_task'],
 			context=[self.conversation_generation_task(), self.soap_subjective_task(), self.soap_objective_task()],
-			output_file=f'/nas/glory/agent_output/soap_assessment_{self._get_time_now()}.md'
-			#output_file=f'outputs/soap_assessment_{self._get_time_now()}.xml'
+			output_file=f'{AGENT_OUTPUT_BASE}/soap_assessment_{self._get_time_now()}.md'
+			#output_file=f'{AGENT_OUTPUT_BASE}/soap_assessment_{self._get_time_now()}.xml'
 		)
 
 	@task
@@ -233,8 +236,8 @@ class Crewagent():
 		return Task(
 			config=self.tasks_config['soap_plan_task'],
 			context=[self.conversation_generation_task()],
-			output_file=f'/nas/glory/agent_output/soap_plan_{self._get_time_now()}.md'
-			#output_file=f'outputs/soap_plan_{self._get_time_now()}.xml'
+			output_file=f'{AGENT_OUTPUT_BASE}/soap_plan_{self._get_time_now()}.md'
+			#output_file=f'{AGENT_OUTPUT_BASE}/soap_plan_{self._get_time_now()}.xml'
 
 
 		)
@@ -244,17 +247,17 @@ class Crewagent():
 		return Task(
 			config=self.tasks_config['soap_report_task'],
 			context=[self.conversation_generation_task(), self.soap_subjective_task(), self.soap_objective_task(), self.soap_assessment_task(), self.soap_plan_task()],
-			output_file=f'/nas/glory/agent_output/soap_report_{self._get_time_now()}.md'
-			#output_file=f'outputs/soap_report_{self._get_time_now()}.xml'
+			output_file=f'{AGENT_OUTPUT_BASE}/soap_report_{self._get_time_now()}.md'
+			#output_file=f'{AGENT_OUTPUT_BASE}/soap_report_{self._get_time_now()}.xml'
 		)
 
-	# @task
-	# def simple_comments(self) -> Task:
-	# 	return Task(
-	# 		config=self.tasks_config['simple_comments'],
-	# 		context=[self.conversation_generation_task()],
-	# 		output_file=f'outputs/simple_comments_{self._get_time_now()}.md'
-	# 	)
+	@task
+	def simple_comments(self) -> Task:
+		return Task(
+			config=self.tasks_config['simple_comments'],
+			context=[self.conversation_generation_task()],
+			output_file=f'{AGENT_OUTPUT_BASE}/simple_comments_{self._get_time_now()}.md'
+		)
 
 	
 	@crew

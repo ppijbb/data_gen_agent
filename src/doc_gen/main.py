@@ -1,5 +1,6 @@
 #!/usr/bin/env python
 import asyncio
+import os
 import sys
 
 import datetime
@@ -7,7 +8,8 @@ import time
 import random
 import crewai.tools
 from crewai.tools.structured_tool import CrewStructuredTool
-from .crew import Crewagent  
+from .crew import Crewagent
+from .text_to_arrow import merge_agent_outputs_to_arrow  
 
 #warnings.filterwarnings("ignore", category=SyntaxWarning, module="pysbd")
 
@@ -48,10 +50,28 @@ def log_execution_time(func):
         return result
     return wrapper
 
+def _run_iterations(inputs: dict, n: int, out_path: str, output_dirs: list[str]):
+    for _ in range(n):
+        Crewagent().crew().kickoff(inputs=inputs)
+        table = merge_agent_outputs_to_arrow(
+            output_dirs=output_dirs,
+            out_path=out_path,
+        )
+        print(f"[PyArrow] rows={table.num_rows} columns={table.column_names} path={out_path}")
+        if table.num_rows > 0:
+            row0 = table.slice(0, 1)
+            did = row0.column("dialogue_id")[0].as_py()
+            stype = row0.column("summary_type")[0].as_py()
+            msgs = row0.column("messages")[0].as_py()
+            preview = str(msgs)[:200] + "..." if len(str(msgs)) > 200 else str(msgs)
+            print(f"[PyArrow] sample dialogue_id={did!r} summary_type={stype!r} messages={preview!r}")
+
+
 @log_execution_time
 def run():
     """
-    Run the crew 50 times.
+    Run the crew; agent 생성 종료 시점에 생성된 데이터를 PyArrow로 자동 병합 저장.
+    RUN_ITERATIONS=1 이면 1회만 실행 (테스트용).
     """
     inputs = {
         "department": random.choice(departments),
@@ -59,11 +79,10 @@ def run():
         "date": get_today(),
         "patient_name": "사용자1"
     }
-
-    for _ in range(2):  
-        log_execution_time(
-            Crewagent().crew().kickoff(inputs=inputs)
-        )
+    output_dirs = [d.strip() for d in os.environ.get("AGENT_OUTPUT_DIRS", "outputs").split(",") if d.strip()]
+    out_path = os.environ.get("ARROW_OUTPUT_PATH") or "outputs/agent_outputs.arrow"
+    n = int(os.environ.get("RUN_ITERATIONS", "2"))
+    _run_iterations(inputs, n, out_path, output_dirs)
     # asyncio.run(
     # Crewagent().crew().kickoff_async(
     #     inputs=inputs))
